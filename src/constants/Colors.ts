@@ -1,31 +1,50 @@
 export const Colors = {
-  purple: '#7C6FE0',
-  purpleLight: '#EEEDFE',
-  purpleDark: '#3C3489',
-  purpleMed: '#534AB7',
-  teal: '#1D9E75',
-  tealLight: '#E1F5EE',
-  tealDark: '#085041',
-  coral: '#D85A30',
-  coralLight: '#FAECE7',
-  coralDark: '#712B13',
-  amber: '#EF9F27',
-  amberLight: '#FAEEDA',
-  amberDark: '#633806',
-  pink: '#D4537E',
-  pinkLight: '#FBEAF0',
-  pinkDark: '#72243E',
-  blue: '#3B72E0',
-  blueLight: '#EBF0FC',
-  blueDark: '#1A3F8F',
-  bg: '#FFFFFF',
-  bgSecondary: '#F5F5F7',
-  bgTertiary: '#EBEBF0',
-  textPrimary: '#1A1A2E',
-  textSecondary: '#6B7280',
-  textTertiary: '#9CA3AF',
-  borderSecondary: '#D1D5DB',
-  borderTertiary: '#E5E7EB',
-  black: '#070612',
+  // Primary — electric indigo
+  purple: '#5B4FE9',
+  purpleLight: '#EEF0FF',
+  purpleDark: '#2D2B8F',
+  purpleMed: '#7C73F0',
+
+  // Success — emerald
+  teal: '#10B981',
+  tealLight: '#D1FAE5',
+  tealDark: '#065F46',
+
+  // Error / alert — vivid rose
+  coral: '#F43F5E',
+  coralLight: '#FFE4E9',
+  coralDark: '#881337',
+
+  // Premium / streak — warm amber
+  amber: '#F59E0B',
+  amberLight: '#FEF3C7',
+  amberDark: '#92400E',
+
+  // Mom's voice — medium violet
+  pink: '#8B5CF6',
+  pinkLight: '#EDE9FE',
+  pinkDark: '#4C1D95',
+
+  // Dad's voice — sky blue
+  blue: '#0EA5E9',
+  blueLight: '#E0F2FE',
+  blueDark: '#0C4A6E',
+
+  // Backgrounds (subtle indigo tint throughout)
+  bg: '#FAFBFF',
+  bgSecondary: '#F0F1FA',
+  bgTertiary: '#E4E6F5',
+
+  // Typography
+  textPrimary: '#1E1B4B',
+  textSecondary: '#6B7AAF',
+  textTertiary: '#9BA3BF',
+
+  // Borders
+  borderSecondary: '#D0D4EB',
+  borderTertiary: '#E8EAF6',
+
+  // Base
+  black: '#0F0E1F',
   white: '#FFFFFF',
 };

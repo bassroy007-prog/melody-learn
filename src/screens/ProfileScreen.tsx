@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
 } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -47,18 +48,23 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView style={s.safe}>
       <ScrollView style={s.scroll} showsVerticalScrollIndicator={false}>
-        {/* Avatar */}
-        <View style={s.avatarSection}>
+        {/* Avatar hero */}
+        <LinearGradient
+          colors={['#5B4FE9', '#7C6CF0', '#A89AF8']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={s.avatarSection}
+        >
           <View style={s.avatar}>
             <Text style={{ fontSize: 36 }}>👦</Text>
           </View>
           <Text style={s.name}>Arjun</Text>
           <Text style={s.subName}>Age 9 · Science lover</Text>
           <TouchableOpacity style={s.upgradeBtn} onPress={() => nav.navigate('Paywall')}>
-            <Ionicons name="star" size={14} color="#fff" />
-            <Text style={s.upgradeTxt}> Upgrade to Premium</Text>
+            <Ionicons name="star" size={13} color={Colors.amber} />
+            <Text style={s.upgradeTxt}>Upgrade to Premium</Text>
           </TouchableOpacity>
-        </View>
+        </LinearGradient>
 
         {/* Metrics grid */}
         <View style={s.metricsGrid}>
@@ -185,43 +191,127 @@ export default function ProfileScreen() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.bg },
   scroll: { flex: 1, paddingHorizontal: 18 },
-  avatarSection: { alignItems: 'center', marginTop: 16, marginBottom: 20, gap: 6 },
-  avatar: { width: 76, height: 76, borderRadius: 38, backgroundColor: Colors.purpleLight, borderWidth: 2, borderColor: 'rgba(124,111,224,0.25)', alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  name: { fontSize: 20, fontWeight: '900', color: Colors.textPrimary },
-  subName: { fontSize: 12, color: Colors.textSecondary },
-  upgradeBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.amber, borderRadius: 22, paddingHorizontal: 20, paddingVertical: 8, marginTop: 6 },
+
+  // Avatar hero
+  avatarSection: {
+    alignItems: 'center',
+    paddingTop: 30, paddingBottom: 26,
+    gap: 6,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+    marginBottom: 20,
+  },
+  avatar: {
+    width: 84, height: 84, borderRadius: 42,
+    backgroundColor: 'rgba(255,255,255,0.25)',
+    borderWidth: 3, borderColor: 'rgba(255,255,255,0.5)',
+    alignItems: 'center', justifyContent: 'center', marginBottom: 4,
+  },
+  name: { fontSize: 22, fontWeight: '900', color: '#fff', letterSpacing: -0.3 },
+  subName: { fontSize: 13, color: 'rgba(255,255,255,0.75)', fontWeight: '600' },
+  upgradeBtn: {
+    flexDirection: 'row', alignItems: 'center', gap: 6,
+    backgroundColor: Colors.amber,
+    borderRadius: 22, paddingHorizontal: 20, paddingVertical: 9, marginTop: 8,
+  },
   upgradeTxt: { color: '#fff', fontSize: 13, fontWeight: '800' },
-  metricsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 9, marginBottom: 20 },
-  metCard: { width: '47%', backgroundColor: Colors.bgSecondary, borderRadius: 13, padding: 14, alignItems: 'center', gap: 4 },
-  metNum: { fontSize: 24, fontWeight: '900' },
+
+  // Metrics grid
+  metricsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 22 },
+  metCard: {
+    width: '47%',
+    backgroundColor: Colors.white,
+    borderRadius: 16, padding: 16,
+    alignItems: 'center', gap: 4,
+    shadowColor: Colors.textPrimary,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  metNum: { fontSize: 26, fontWeight: '900', letterSpacing: -0.5 },
   metLbl: { fontSize: 11, fontWeight: '600', color: Colors.textSecondary },
-  sectionTitle: { fontWeight: '900', fontSize: 14, color: Colors.textPrimary, marginBottom: 10, marginTop: 4 },
-  voiceRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 13, borderRadius: 14, marginBottom: 8, borderWidth: 0.5, borderColor: Colors.borderTertiary, backgroundColor: Colors.bg },
-  voiceInfo: { flex: 1, gap: 2 },
+
+  sectionTitle: {
+    fontWeight: '900', fontSize: 14,
+    color: Colors.textPrimary, letterSpacing: -0.2,
+    marginBottom: 10, marginTop: 4,
+  },
+
+  // Voice rows
+  voiceRow: {
+    flexDirection: 'row', alignItems: 'center', gap: 12,
+    padding: 14, borderRadius: 16, marginBottom: 9,
+    borderWidth: 1, borderColor: Colors.borderTertiary,
+    backgroundColor: Colors.white,
+    shadowColor: Colors.textPrimary,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  voiceInfo: { flex: 1, gap: 3 },
   voiceNameRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   voiceName: { fontWeight: '800', fontSize: 13, color: Colors.textPrimary },
   voiceSub: { fontSize: 11, color: Colors.textSecondary },
   voiceStatus: { fontSize: 10, fontWeight: '700' },
-  freeTag: { backgroundColor: Colors.tealLight, borderRadius: 20, paddingHorizontal: 7, paddingVertical: 2 },
+  freeTag: {
+    backgroundColor: Colors.tealLight,
+    borderRadius: 20, paddingHorizontal: 8, paddingVertical: 2,
+  },
   freeTagTxt: { fontSize: 9, fontWeight: '900', color: Colors.tealDark },
-  tagActive: { flexDirection: 'row', alignItems: 'center', borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 },
+  tagActive: { flexDirection: 'row', alignItems: 'center', borderRadius: 20, paddingHorizontal: 9, paddingVertical: 4 },
   tagActiveTxt: { fontSize: 11, fontWeight: '800' },
-  tagPremium: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.amberLight, borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 },
+  tagPremium: {
+    flexDirection: 'row', alignItems: 'center',
+    backgroundColor: Colors.amberLight,
+    borderRadius: 20, paddingHorizontal: 9, paddingVertical: 4,
+  },
   tagPremiumTxt: { fontSize: 11, fontWeight: '800', color: Colors.amberDark },
-  tagSetup: { borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 },
+  tagSetup: { borderRadius: 20, paddingHorizontal: 11, paddingVertical: 5 },
   tagSetupTxt: { fontSize: 11, fontWeight: '800' },
-  tagSelect: { backgroundColor: Colors.purpleLight, borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 },
+  tagSelect: {
+    backgroundColor: Colors.purpleLight,
+    borderRadius: 20, paddingHorizontal: 9, paddingVertical: 4,
+  },
   tagSelectTxt: { fontSize: 11, fontWeight: '800', color: Colors.purpleDark },
-  familyBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: Colors.pinkLight, borderRadius: 14, padding: 12, marginBottom: 16, borderWidth: 0.5, borderColor: 'rgba(212,83,126,0.2)' },
-  familyBannerEmoji: { fontSize: 26 },
-  familyBannerTxt: { fontSize: 12, fontWeight: '700', color: Colors.pinkDark, flex: 1, lineHeight: 18 },
-  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: 13, borderRadius: 14, marginBottom: 9 },
+
+  familyBanner: {
+    flexDirection: 'row', alignItems: 'center', gap: 10,
+    backgroundColor: Colors.pinkLight, borderRadius: 16,
+    padding: 14, marginBottom: 18,
+    borderWidth: 1, borderColor: `${Colors.pink}30`,
+  },
+  familyBannerEmoji: { fontSize: 28 },
+  familyBannerTxt: { fontSize: 12, fontWeight: '700', color: Colors.pinkDark, flex: 1, lineHeight: 19 },
+
+  // Action buttons
+  btn: {
+    flexDirection: 'row', alignItems: 'center',
+    justifyContent: 'center', gap: 8,
+    paddingVertical: 14, borderRadius: 16, marginBottom: 10,
+  },
   btnTeal: { backgroundColor: Colors.teal },
-  btnOutline: { borderWidth: 0.5, borderColor: Colors.borderSecondary },
+  btnOutline: {
+    borderWidth: 1.5, borderColor: Colors.borderTertiary,
+    backgroundColor: Colors.bgSecondary,
+  },
   btnTxtW: { color: '#fff', fontSize: 13, fontWeight: '800' },
   btnTxtD: { color: Colors.textPrimary, fontSize: 13, fontWeight: '800' },
-  bnav: { flexDirection: 'row', borderTopWidth: 0.5, borderTopColor: Colors.borderTertiary, paddingBottom: 14, paddingTop: 9 },
+
+  // Bottom nav
+  bnav: {
+    flexDirection: 'row',
+    borderTopWidth: 0,
+    shadowColor: Colors.black,
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    elevation: 10,
+    backgroundColor: Colors.white,
+    paddingBottom: 14, paddingTop: 9,
+  },
   bni: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 5 },
-  bniIcon: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  bniLbl: { fontSize: 10, fontWeight: '800', color: Colors.textTertiary },
+  bniIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  bniLbl: { fontSize: 10, fontWeight: '700', color: Colors.textTertiary },
 });

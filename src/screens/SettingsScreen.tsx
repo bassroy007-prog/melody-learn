@@ -11,6 +11,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
 import { Colors } from '../constants/Colors';
 import { SPD_LABELS } from '../constants/Data';
+import { useApp } from '../context/AppContext';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -29,31 +30,31 @@ const NOTIF_TOGGLES = [
 
 export default function SettingsScreen() {
   const nav = useNavigation<Nav>();
-  const [apiKey, setApiKey] = useState('');
-  const [keyVisible, setKeyVisible] = useState(false);
-  const [keyState, setKeyState] = useState<'idle' | 'saved' | 'error'>('idle');
-  const [keyStatus, setKeyStatus] = useState("Get your free key at elevenlabs.io");
-  const [readSpd, setReadSpd] = useState(2);
-  const [normSpd, setNormSpd] = useState(2);
-  const [toggles, setToggles] = useState<Record<string, boolean>>({
-    sfx: true, melody: true, auto: true, daily: true, streak: true, parent: true, quiz: false,
-  });
+  const { apiKey: savedApiKey, readSpd, normSpd, toggles, saveApiKey, updateReadSpd, updateNormSpd, updateToggle } = useApp();
 
-  const toggle = (key: string) => setToggles(t => ({ ...t, [key]: !t[key] }));
+  const [inputKey, setInputKey] = useState(() => savedApiKey ? '•'.repeat(16) : '');
+  const [keyVisible, setKeyVisible] = useState(false);
+  const [keyState, setKeyState] = useState<'idle' | 'saved' | 'error'>(() => savedApiKey ? 'saved' : 'idle');
+  const [keyStatus, setKeyStatus] = useState(() =>
+    savedApiKey ? "Saved! Mom's & Teacher voice unlocked." : "Get your free key at elevenlabs.io"
+  );
+
+  const toggle = (key: string) => updateToggle(key, !toggles[key]);
 
   const saveKey = () => {
-    if (!apiKey.trim() || apiKey.trim().length < 8) {
+    if (!inputKey.trim() || inputKey.trim().length < 8 || inputKey.includes('•')) {
       setKeyState('error');
       setKeyStatus('Key too short — check elevenlabs.io');
       return;
     }
+    saveApiKey(inputKey.trim());
     setKeyState('saved');
-    setApiKey('•'.repeat(16));
+    setInputKey('•'.repeat(16));
     setKeyStatus("Saved! Mom's & Teacher voice unlocked.");
   };
 
   const testKey = () => {
-    if (!apiKey.trim() || apiKey.includes('•')) {
+    if (!inputKey.trim() || inputKey.includes('•')) {
       setKeyStatus('Paste your API key first!');
       return;
     }
@@ -107,8 +108,8 @@ export default function SettingsScreen() {
 
           <View style={s.keyInputWrap}>
             <TextInput
-              value={apiKey}
-              onChangeText={k => { setApiKey(k); setKeyState('idle'); setKeyStatus("Enter your key and tap Save"); }}
+              value={inputKey}
+              onChangeText={k => { setInputKey(k); setKeyState('idle'); setKeyStatus("Enter your key and tap Save"); }}
               placeholder="Paste your ElevenLabs API key here…"
               placeholderTextColor={Colors.textTertiary}
               secureTextEntry={!keyVisible}
@@ -187,7 +188,7 @@ export default function SettingsScreen() {
               <Text style={[s.spdBadgeTxt, { color: Colors.purple }]}>{SPD_LABELS[readSpd]}</Text>
             </View>
           </View>
-          <SpeedRow value={readSpd} onChange={setReadSpd} labels={SPD_LABELS} color={Colors.purple} />
+          <SpeedRow value={readSpd} onChange={updateReadSpd} labels={SPD_LABELS} color={Colors.purple} />
           <View style={s.spdLabels}>
             {SPD_LABELS.map((l, i) => (
               <Text key={i} style={[s.spdLabelTxt, readSpd === i && { color: Colors.purple, fontWeight: '800' }]}>{l}</Text>
@@ -210,7 +211,7 @@ export default function SettingsScreen() {
               <Text style={[s.spdBadgeTxt, { color: Colors.teal }]}>{SPD_LABELS[normSpd]}</Text>
             </View>
           </View>
-          <SpeedRow value={normSpd} onChange={setNormSpd} labels={SPD_LABELS} color={Colors.teal} />
+          <SpeedRow value={normSpd} onChange={updateNormSpd} labels={SPD_LABELS} color={Colors.teal} />
           <View style={s.spdLabels}>
             {SPD_LABELS.map((l, i) => (
               <Text key={i} style={[s.spdLabelTxt, normSpd === i && { color: Colors.teal, fontWeight: '800' }]}>{l}</Text>

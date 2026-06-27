@@ -4,6 +4,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
@@ -38,26 +39,27 @@ export default function PaywallScreen() {
       <ScrollView style={s.scroll} showsVerticalScrollIndicator={false}>
         {/* Close */}
         <View style={s.closeRow}>
-          <TouchableOpacity onPress={() => nav.goBack()}>
-            <Text style={s.closeTxt}>✕ Close</Text>
+          <TouchableOpacity onPress={() => nav.goBack()} style={s.closeBtn}>
+            <Ionicons name="close" size={18} color={Colors.textSecondary} />
           </TouchableOpacity>
         </View>
 
-        {/* Hero */}
-        <View style={s.hero}>
+        {/* Gradient Hero */}
+        <LinearGradient
+          colors={['#F59E0B', '#F97316', '#EF4444']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={s.hero}
+        >
           <Text style={s.heroEmoji}>⭐</Text>
           <Text style={s.heroTitle}>Unlock Premium</Text>
           <Text style={s.heroSub}>Your child learns in your voice ❤️{'\n'}Track every lesson, every day.</Text>
-        </View>
-
-        {/* Price */}
-        <View style={s.priceRow}>
           <View style={s.priceBadge}>
             <Text style={s.priceAmt}>₹99</Text>
             <Text style={s.pricePer}>/month</Text>
           </View>
           <Text style={s.priceFine}>7-day free trial  ·  Cancel anytime</Text>
-        </View>
+        </LinearGradient>
 
         {/* Features */}
         {FEATURES.map((f, i) => (
@@ -113,30 +115,91 @@ export default function PaywallScreen() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.bg },
   scroll: { flex: 1, paddingHorizontal: 18 },
-  closeRow: { alignItems: 'flex-end', marginBottom: 4 },
-  closeTxt: { fontSize: 13, fontWeight: '800', color: Colors.textSecondary, padding: 4 },
-  hero: { alignItems: 'center', marginBottom: 18, gap: 6 },
-  heroEmoji: { fontSize: 60, marginBottom: 4 },
-  heroTitle: { fontSize: 23, fontWeight: '900', color: Colors.textPrimary },
-  heroSub: { fontSize: 13, color: Colors.textSecondary, textAlign: 'center', lineHeight: 22 },
-  priceRow: { alignItems: 'center', marginBottom: 18, gap: 6 },
-  priceBadge: { flexDirection: 'row', alignItems: 'baseline', gap: 6, backgroundColor: Colors.amberLight, borderRadius: 22, paddingHorizontal: 22, paddingVertical: 10, borderWidth: 0.5, borderColor: 'rgba(186,117,23,0.2)' },
-  priceAmt: { fontSize: 28, fontWeight: '900', color: Colors.amberDark },
-  pricePer: { fontSize: 13, fontWeight: '700', color: Colors.amberDark },
-  priceFine: { fontSize: 11, color: Colors.textTertiary, fontWeight: '700' },
-  featureRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 13, marginBottom: 7, backgroundColor: Colors.bg, borderWidth: 0.5, borderColor: Colors.borderTertiary },
-  featureIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  closeRow: { alignItems: 'flex-end', paddingTop: 8, marginBottom: 2 },
+  closeBtn: {
+    width: 34, height: 34, borderRadius: 17,
+    backgroundColor: Colors.bgSecondary,
+    borderWidth: 1, borderColor: Colors.borderTertiary,
+    alignItems: 'center', justifyContent: 'center',
+  },
+
+  // Gradient hero
+  hero: {
+    alignItems: 'center',
+    borderRadius: 28,
+    paddingTop: 28, paddingBottom: 24, paddingHorizontal: 20,
+    gap: 8,
+    marginBottom: 22,
+  },
+  heroEmoji: { fontSize: 60, marginBottom: 2 },
+  heroTitle: { fontSize: 26, fontWeight: '900', color: '#fff', letterSpacing: -0.5 },
+  heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.85)', textAlign: 'center', lineHeight: 22, fontWeight: '600' },
+  priceBadge: {
+    flexDirection: 'row', alignItems: 'baseline', gap: 4,
+    backgroundColor: 'rgba(255,255,255,0.22)',
+    borderRadius: 24, paddingHorizontal: 24, paddingVertical: 10,
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)',
+    marginTop: 4,
+  },
+  priceAmt: { fontSize: 30, fontWeight: '900', color: '#fff' },
+  pricePer: { fontSize: 14, fontWeight: '700', color: 'rgba(255,255,255,0.85)' },
+  priceFine: { fontSize: 11, color: 'rgba(255,255,255,0.7)', fontWeight: '700' },
+
+  // Features
+  featureRow: {
+    flexDirection: 'row', alignItems: 'center', gap: 13,
+    padding: 13, borderRadius: 15, marginBottom: 8,
+    backgroundColor: Colors.white,
+    borderWidth: 1, borderColor: Colors.borderTertiary,
+    shadowColor: Colors.textPrimary,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  featureIcon: {
+    width: 42, height: 42, borderRadius: 13,
+    alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+  },
   featureInfo: { flex: 1 },
   featureTitle: { fontWeight: '800', fontSize: 13, color: Colors.textPrimary },
-  featureSub: { fontSize: 11, color: Colors.textSecondary, marginTop: 2 },
-  testimonial: { backgroundColor: Colors.bgSecondary, borderRadius: 14, padding: 16, marginVertical: 14, borderWidth: 0.5, borderColor: Colors.borderTertiary },
-  testimonialStars: { fontSize: 14, marginBottom: 6 },
-  testimonialTxt: { fontSize: 13, fontWeight: '600', color: Colors.textPrimary, lineHeight: 20, fontStyle: 'italic' },
-  testimonialBy: { fontSize: 11, color: Colors.textSecondary, marginTop: 6, fontWeight: '700' },
-  ctaBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: Colors.amber, borderRadius: 14, padding: 15, marginBottom: 10 },
-  ctaTxt: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: 13, borderRadius: 14, marginBottom: 9 },
-  btnOutline: { borderWidth: 0.5, borderColor: Colors.borderSecondary },
+  featureSub: { fontSize: 11, color: Colors.textSecondary, marginTop: 2, lineHeight: 16 },
+
+  // Testimonial
+  testimonial: {
+    backgroundColor: Colors.purpleLight,
+    borderRadius: 18, padding: 18,
+    marginVertical: 14,
+    borderWidth: 1, borderColor: `${Colors.purple}25`,
+  },
+  testimonialStars: { fontSize: 16, marginBottom: 8, letterSpacing: 2 },
+  testimonialTxt: {
+    fontSize: 13, fontWeight: '600',
+    color: Colors.purpleDark, lineHeight: 21, fontStyle: 'italic',
+  },
+  testimonialBy: { fontSize: 11, color: Colors.purpleDark, marginTop: 8, fontWeight: '700', opacity: 0.7 },
+
+  // CTA
+  ctaBtn: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 8, backgroundColor: Colors.amber,
+    borderRadius: 16, paddingVertical: 16, marginBottom: 10,
+    shadowColor: Colors.amber,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.4,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  ctaTxt: { color: '#fff', fontSize: 15, fontWeight: '900' },
+
+  btn: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 7, paddingVertical: 13, borderRadius: 16, marginBottom: 9,
+  },
+  btnOutline: {
+    borderWidth: 1.5, borderColor: Colors.borderTertiary,
+    backgroundColor: Colors.bgSecondary,
+  },
   btnTxtD: { color: Colors.textPrimary, fontSize: 13, fontWeight: '800' },
   legal: { textAlign: 'center', fontSize: 11, color: Colors.textTertiary, lineHeight: 18, fontWeight: '600' },
 });

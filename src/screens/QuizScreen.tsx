@@ -137,30 +137,94 @@ export default function QuizScreen() {
 
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.bg },
-  scroll: { flex: 1, paddingHorizontal: 18 },
-  header: { flexDirection: 'row', alignItems: 'center', marginTop: 8, marginBottom: 12, gap: 8 },
+  scroll: { flex: 1, paddingHorizontal: 20 },
+
+  header: {
+    flexDirection: 'row', alignItems: 'center',
+    marginTop: 10, marginBottom: 14, gap: 10,
+  },
   backBtn: { padding: 4 },
-  title: { flex: 1, fontWeight: '900', fontSize: 15, color: Colors.textPrimary },
-  qTag: { backgroundColor: Colors.purpleLight, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 3 },
+  title: { flex: 1, fontWeight: '900', fontSize: 15, color: Colors.textPrimary, letterSpacing: -0.2 },
+  qTag: {
+    backgroundColor: Colors.purpleLight,
+    borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5,
+  },
   qTagTxt: { fontSize: 11, fontWeight: '800', color: Colors.purpleDark },
-  dotsRow: { flexDirection: 'row', gap: 4, marginBottom: 10 },
-  dot: { borderRadius: 3 },
-  progTrack: { height: 5, backgroundColor: Colors.bgSecondary, borderRadius: 3, overflow: 'hidden', marginBottom: 18 },
+
+  // Progress dots — taller, rounder
+  dotsRow: { flexDirection: 'row', gap: 5, marginBottom: 12 },
+  dot: { borderRadius: 4, height: 6 },
+
+  progTrack: {
+    height: 6, backgroundColor: Colors.bgTertiary,
+    borderRadius: 3, overflow: 'hidden', marginBottom: 20,
+  },
   progFill: { height: '100%', borderRadius: 3, backgroundColor: Colors.purple },
-  mascotRow: { alignItems: 'center', gap: 9, marginBottom: 18 },
-  mascot: { fontSize: 44 },
-  bubble: { backgroundColor: Colors.bgSecondary, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 12, maxWidth: 280 },
-  bubbleTxt: { fontSize: 14, fontWeight: '700', color: Colors.textPrimary, textAlign: 'center', lineHeight: 21 },
-  choice: { flexDirection: 'row', alignItems: 'center', gap: 11, padding: 13, borderRadius: 13, marginBottom: 9, borderWidth: 0.5, borderColor: Colors.borderTertiary, backgroundColor: Colors.bg },
+
+  // Mascot + question bubble
+  mascotRow: { alignItems: 'center', gap: 10, marginBottom: 20 },
+  mascot: { fontSize: 48 },
+  bubble: {
+    backgroundColor: Colors.white,
+    borderRadius: 20,
+    paddingHorizontal: 20, paddingVertical: 16,
+    maxWidth: 300,
+    shadowColor: Colors.textPrimary,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    elevation: 3,
+    borderWidth: 1,
+    borderColor: Colors.borderTertiary,
+  },
+  bubbleTxt: {
+    fontSize: 15, fontWeight: '700',
+    color: Colors.textPrimary, textAlign: 'center', lineHeight: 23,
+  },
+
+  // Option rows
+  choice: {
+    flexDirection: 'row', alignItems: 'center', gap: 13,
+    padding: 15, borderRadius: 16, marginBottom: 10,
+    borderWidth: 1.5, borderColor: Colors.borderTertiary,
+    backgroundColor: Colors.white,
+    shadowColor: Colors.textPrimary,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 1,
+  },
   choiceOk: { borderColor: Colors.teal, backgroundColor: Colors.tealLight },
   choiceWrong: { borderColor: Colors.coral, backgroundColor: Colors.coralLight },
-  letter: { width: 26, height: 26, borderRadius: 8, backgroundColor: Colors.bgSecondary, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  letter: {
+    width: 32, height: 32, borderRadius: 10,
+    backgroundColor: Colors.bgSecondary,
+    alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+  },
   letterOk: { backgroundColor: Colors.teal },
   letterWrong: { backgroundColor: Colors.coral },
-  letterTxt: { fontSize: 12, fontWeight: '900', color: Colors.textSecondary },
-  choiceTxt: { fontSize: 13, fontWeight: '700', color: Colors.textPrimary, flex: 1 },
-  hintBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.amberLight, borderRadius: 11, padding: 12, marginTop: 10, borderWidth: 0.5, borderColor: 'rgba(186,117,23,0.2)' },
-  hintTxt: { fontSize: 12, fontWeight: '700', color: Colors.amberDark, flex: 1 },
-  nextBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: Colors.purple, borderRadius: 14, padding: 13, marginTop: 14 },
-  nextTxt: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  letterTxt: { fontSize: 13, fontWeight: '900', color: Colors.textSecondary },
+  choiceTxt: { fontSize: 13, fontWeight: '700', color: Colors.textPrimary, flex: 1, lineHeight: 20 },
+
+  // Hint
+  hintBox: {
+    flexDirection: 'row', alignItems: 'flex-start', gap: 8,
+    backgroundColor: Colors.amberLight,
+    borderRadius: 14, padding: 14, marginTop: 10,
+    borderWidth: 1, borderColor: `${Colors.amber}40`,
+  },
+  hintTxt: { fontSize: 13, fontWeight: '600', color: Colors.amberDark, flex: 1, lineHeight: 19 },
+
+  // Next button
+  nextBtn: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 8, backgroundColor: Colors.purple,
+    borderRadius: 16, paddingVertical: 15, marginTop: 16,
+    shadowColor: Colors.purple,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    elevation: 6,
+  },
+  nextTxt: { color: '#fff', fontSize: 14, fontWeight: '800' },
 });

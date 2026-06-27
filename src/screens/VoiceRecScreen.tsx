@@ -9,8 +9,9 @@ import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
 import { Colors } from '../constants/Colors';
-import { setVoiceSample, hasVoice } from '../state/voiceProfiles';
+import { hasVoice } from '../state/voiceProfiles';
 import { type VoiceOwner } from '../state/voiceProfiles';
+import { useApp } from '../context/AppContext';
 import WaveBar from '../components/WaveBar';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
@@ -48,6 +49,7 @@ export default function VoiceRecScreen() {
   const route = useRoute<RouteType>();
   const owner = route.params.owner;
   const T = themeFor(owner);
+  const { markVoiceReady } = useApp();
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [recState, setRecState] = useState<RecState>('idle');
@@ -149,7 +151,7 @@ export default function VoiceRecScreen() {
   };
 
   const startProcessing = () => {
-    if (sampleUriRef.current) setVoiceSample(owner, sampleUriRef.current);
+    if (sampleUriRef.current) markVoiceReady(owner, sampleUriRef.current);
     setPhase('processing');
     setProcStep(0);
     procTimers.current = [

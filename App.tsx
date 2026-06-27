@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
+import { AppProvider } from './src/context/AppContext';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -32,15 +33,20 @@ function MainTabs() {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarStyle: {
-          borderTopWidth: 0.5,
-          borderTopColor: Colors.borderTertiary,
-          paddingBottom: 8,
-          paddingTop: 4,
-          height: 62,
+          borderTopWidth: 0,
+          backgroundColor: Colors.white,
+          shadowColor: Colors.black,
+          shadowOffset: { width: 0, height: -6 },
+          shadowOpacity: 0.07,
+          shadowRadius: 20,
+          elevation: 20,
+          paddingBottom: 10,
+          paddingTop: 8,
+          height: 68,
         },
         tabBarActiveTintColor: Colors.purple,
         tabBarInactiveTintColor: Colors.textTertiary,
-        tabBarLabelStyle: { fontSize: 10, fontWeight: '800' },
+        tabBarLabelStyle: { fontSize: 10, fontWeight: '700', letterSpacing: 0.2 },
         tabBarIcon: ({ color, size, focused }) => {
           const map: Record<string, [string, string]> = {
             Home: ['home', 'home-outline'],
@@ -69,6 +75,7 @@ function MainTabs() {
 
 export default function App() {
   return (
+    <AppProvider>
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
         <Stack.Screen name="MainTabs" component={MainTabs} />
@@ -85,5 +92,6 @@ export default function App() {
         <Stack.Screen name="Referral" component={ReferralScreen} />
       </Stack.Navigator>
     </NavigationContainer>
+    </AppProvider>
   );
 }

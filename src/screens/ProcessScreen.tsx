@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
@@ -57,14 +58,24 @@ export default function ProcessScreen() {
 
   return (
     <SafeAreaView style={s.safe}>
-      <View style={s.content}>
-        <View style={s.mascotRow}>
-          <Animated.Text style={[s.mascot, { transform: [{ scale: pulseAnim }] }]}>🧑‍🏫</Animated.Text>
-          <View style={s.bubble}>
-            <Text style={s.bubbleTxt}>Turning your lesson into music! 🎶</Text>
-          </View>
+      {/* Gradient hero */}
+      <LinearGradient
+        colors={['#5B4FE9', '#7C6CF0']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={s.heroBg}
+      >
+        <Animated.View style={[s.mascotWrap, { transform: [{ scale: pulseAnim }] }]}>
+          <Text style={s.mascot}>🧑‍🏫</Text>
+        </Animated.View>
+        <View style={s.bubble}>
+          <Text style={s.bubbleTxt}>Turning your lesson into music! 🎶</Text>
         </View>
+      </LinearGradient>
 
+      {/* Steps */}
+      <View style={s.content}>
+        <Text style={s.stepsTitle}>Processing…</Text>
         <View style={s.steps}>
           {STEPS.map((step, i) => {
             const isDone = done.has(i);
@@ -87,7 +98,8 @@ export default function ProcessScreen() {
                   </Text>
                   <Text style={s.stepSub}>{step.sub}</Text>
                 </View>
-                {isDone && <Ionicons name="checkmark-circle" size={18} color={Colors.teal} />}
+                {isDone && <Ionicons name="checkmark-circle" size={20} color={Colors.teal} />}
+                {isActive && <View style={s.activeDot} />}
               </View>
             );
           })}
@@ -106,25 +118,64 @@ export default function ProcessScreen() {
 
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.bg },
-  content: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 22 },
-  mascotRow: { alignItems: 'center', gap: 9, marginBottom: 28 },
-  mascot: { fontSize: 54 },
-  bubble: { backgroundColor: Colors.bgSecondary, borderRadius: 14, paddingHorizontal: 15, paddingVertical: 10, maxWidth: 260 },
-  bubbleTxt: { fontSize: 12, fontWeight: '600', color: Colors.textPrimary, textAlign: 'center', lineHeight: 18 },
+
+  // Gradient hero
+  heroBg: {
+    paddingTop: 36, paddingBottom: 30,
+    alignItems: 'center', gap: 16,
+    borderBottomLeftRadius: 32, borderBottomRightRadius: 32,
+  },
+  mascotWrap: {
+    width: 96, height: 96, borderRadius: 48,
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    borderWidth: 2, borderColor: 'rgba(255,255,255,0.3)',
+    alignItems: 'center', justifyContent: 'center',
+  },
+  mascot: { fontSize: 52 },
+  bubble: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 20,
+    paddingHorizontal: 20, paddingVertical: 11,
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)',
+  },
+  bubbleTxt: { fontSize: 13, fontWeight: '700', color: '#fff', textAlign: 'center', lineHeight: 20 },
+
+  // Steps section
+  content: { flex: 1, paddingHorizontal: 22, paddingTop: 22 },
+  stepsTitle: {
+    fontSize: 11, fontWeight: '800',
+    color: Colors.textTertiary,
+    textTransform: 'uppercase', letterSpacing: 0.8,
+    marginBottom: 14,
+  },
   steps: { width: '100%' },
-  step: { flexDirection: 'row', alignItems: 'center', gap: 13, padding: 13, borderRadius: 16, marginBottom: 9, borderWidth: 0.5 },
-  stepDone: { backgroundColor: Colors.tealLight, borderColor: 'rgba(29,158,117,0.25)' },
-  stepActive: { backgroundColor: Colors.purpleLight, borderColor: 'rgba(124,111,224,0.3)' },
+  step: {
+    flexDirection: 'row', alignItems: 'center', gap: 13,
+    padding: 14, borderRadius: 16, marginBottom: 10, borderWidth: 1,
+  },
+  stepDone: { backgroundColor: Colors.tealLight, borderColor: `${Colors.teal}40` },
+  stepActive: { backgroundColor: Colors.purpleLight, borderColor: `${Colors.purple}40` },
   stepIdle: { backgroundColor: Colors.bgSecondary, borderColor: Colors.borderTertiary },
-  stepIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  siDone: { backgroundColor: 'rgba(29,158,117,0.2)' },
-  siActive: { backgroundColor: 'rgba(124,111,224,0.2)' },
-  siIdle: { backgroundColor: Colors.bgSecondary, borderWidth: 0.5, borderColor: Colors.borderTertiary },
+  stepIcon: {
+    width: 36, height: 36, borderRadius: 18,
+    alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+  },
+  siDone: { backgroundColor: `${Colors.teal}22` },
+  siActive: { backgroundColor: `${Colors.purple}22` },
+  siIdle: { backgroundColor: Colors.bgSecondary, borderWidth: 1, borderColor: Colors.borderTertiary },
   stepLabel: { fontWeight: '800', fontSize: 13 },
-  slDone: { color: Colors.teal },
+  slDone: { color: Colors.tealDark },
   slActive: { color: Colors.purple },
   slIdle: { color: Colors.textSecondary },
-  stepSub: { fontSize: 11, color: Colors.textSecondary, marginTop: 1 },
-  waveRow: { flexDirection: 'row', gap: 4, alignItems: 'flex-end', marginTop: 28, height: 28 },
-  waveBar: { width: 4, borderRadius: 2, backgroundColor: Colors.purple },
+  stepSub: { fontSize: 11, color: Colors.textSecondary, marginTop: 2 },
+  activeDot: {
+    width: 8, height: 8, borderRadius: 4,
+    backgroundColor: Colors.purple, opacity: 0.7,
+  },
+
+  waveRow: {
+    flexDirection: 'row', gap: 4,
+    alignItems: 'flex-end', justifyContent: 'center',
+    marginTop: 22, height: 30,
+  },
 });

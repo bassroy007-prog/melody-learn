@@ -5,26 +5,24 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
 import { Colors } from '../constants/Colors';
-import { SENTS, LYRICS } from '../constants/Data';
+import { SENTS } from '../constants/Data';
 import { hasVoice, type VoiceOwner } from '../state/voiceProfiles';
+import { useApp } from '../context/AppContext';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 type Mode = 'melody' | 'reading' | 'normal' | 'mom' | 'dad';
 
-const PITCHES = [1.15, 0.88, 1.22, 0.82];
-const RATES_MEL = [0.40, 0.38, 0.42, 0.36];
-const PAUSES = [350, 380, 340, 420];
 
 export default function LearnScreen() {
   const nav = useNavigation<Nav>();
+  const { touchStreak } = useApp();
   const [mode, setMode] = useState<Mode>('melody');
   const [curSent, setCurSent] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [activeLineIdx, setActiveLineIdx] = useState(-1);
   const [wordIdx, setWordIdx] = useState(-1);
   const [pageOpen, setPageOpen] = useState(true);
 
@@ -51,7 +49,6 @@ export default function LearnScreen() {
   const stopAll = useCallback(() => {
     isPlayingRef.current = false;
     setIsPlaying(false);
-    setActiveLineIdx(-1);
     setWordIdx(-1);
     if (playTimerRef.current) clearTimeout(playTimerRef.current);
     Speech.stop();
@@ -60,34 +57,30 @@ export default function LearnScreen() {
 
   useEffect(() => () => { stopAll(); }, []);
 
+  useFocusEffect(useCallback(() => { touchStreak(); }, [touchStreak]));
+
   const spk = (text: string, pitch: number, rate: number, cb: () => void) => {
     Speech.speak(text, { pitch, rate, volume: 0.95, onDone: cb, onError: cb, onStopped: cb });
   };
 
-  const startMelLine = (si: number, li: number) => {
-    if (!isPlayingRef.current || si !== curSent) return;
-    setActiveLineIdx(li);
-    spk(LYRICS[si]?.[li] ?? '', PITCHES[li], RATES_MEL[li], () => {
+  const startMelSent = (si: number) => {
+    if (!isPlayingRef.current) return;
+    spk(SENTS[si], 1.18, 0.40, () => {
       if (!isPlayingRef.current) return;
       playTimerRef.current = setTimeout(() => {
         if (!isPlayingRef.current) return;
-        if (li < 3) {
-          startMelLine(si, li + 1);
+        if (si < SENTS.length - 1) {
+          const next = si + 1;
+          setCurSent(next);
+          playTimerRef.current = setTimeout(() => {
+            if (isPlayingRef.current) startMelSent(next);
+          }, 450);
         } else {
-          setActiveLineIdx(-1);
-          if (si < SENTS.length - 1) {
-            const next = si + 1;
-            setCurSent(next);
-            playTimerRef.current = setTimeout(() => {
-              if (isPlayingRef.current) startMelLine(next, 0);
-            }, 420);
-          } else {
-            isPlayingRef.current = false;
-            setIsPlaying(false);
-            stopPulse();
-          }
+          isPlayingRef.current = false;
+          setIsPlaying(false);
+          stopPulse();
         }
-      }, PAUSES[li]);
+      }, 320);
     });
   };
 
@@ -136,7 +129,7 @@ export default function LearnScreen() {
       isPlayingRef.current = true;
       setIsPlaying(true);
       startPulse();
-      if (mode === 'melody') startMelLine(curSent, 0);
+      if (mode === 'melody') startMelSent(curSent);
       else if (mode === 'reading') startReading(curSent);
       else if (mode === 'mom') startVoice(curSent, 'mom');
       else if (mode === 'dad') startVoice(curSent, 'dad');
@@ -152,7 +145,7 @@ export default function LearnScreen() {
       isPlayingRef.current = true;
       setIsPlaying(true);
       startPulse();
-      if (mode === 'melody') startMelLine(curSent, 0);
+      if (mode === 'melody') startMelSent(curSent);
       else if (mode === 'reading') startReading(curSent);
       else if (mode === 'mom') startVoice(curSent, 'mom');
       else if (mode === 'dad') startVoice(curSent, 'dad');
@@ -336,56 +329,47 @@ export default function LearnScreen() {
           )}
         </View>
 
-        {/* Unified sentence + melody memory card */}
-        <View style={s.memCard}>
-
-          {/* TOP — scanned page sentence */}
-          <View style={s.memPageSection}>
-            <View style={s.memPageLabelRow}>
-              <Text style={s.memPageLabelTxt}>📄 From the scanned page</Text>
-              <View style={s.memSentBadge}>
-                <Text style={s.memSentBadgeTxt}>Sentence {curSent + 1} of {SENTS.length}</Text>
+        {/* Sentence card — scanned text only, with melody audio treatment */}
+        <View style={s.sentCard}>
+          <View style={s.sentCardHeader}>
+            <View style={s.sentCardBadgeRow}>
+              <Text style={s.sentCardLabel}>📄 Scanned sentence</Text>
+              <View style={s.sentNumBadge}>
+                <Text style={s.sentNumBadgeTxt}>{curSent + 1} / {SENTS.length}</Text>
               </View>
             </View>
-
-            <View style={s.memPageBody}>
-              {mode === 'reading' ? (
-                <Text style={s.memSentText}>
-                  {words.map((word, i) => (
-                    <Text key={i} style={
-                      i === wordIdx ? s.rCurrent :
-                      i < wordIdx  ? s.rSpoken  : undefined
-                    }>
-                      {word}{' '}
-                    </Text>
-                  ))}
-                </Text>
-              ) : (
-                <Text style={s.memSentText}>{SENTS[curSent]}</Text>
-              )}
-            </View>
-          </View>
-
-          {/* Divider */}
-          <View style={s.memDivider}>
-            <View style={s.memDivLine} />
-            <View style={s.memDivBadge}>
-              <Text style={s.memDivTxt}>🎵 sing to remember</Text>
-            </View>
-            <View style={s.memDivLine} />
-          </View>
-
-          {/* BOTTOM — melody rhyme */}
-          <View style={s.memMelSection}>
-            {LYRICS[curSent].map((line, i) => (
-              <View key={i} style={[s.memLyricRow, activeLineIdx === i && s.memLyricRowHL]}>
-                <Text style={[s.memNote, activeLineIdx === i && s.memNoteHL]}>♪</Text>
-                <Text style={[s.memLyricTxt, activeLineIdx === i && s.memLyricTxtHL]}>
-                  {line}
-                </Text>
+            {mode === 'melody' && (
+              <View style={s.melodyActivePill}>
+                <Text style={s.melodyActiveTxt}>🎵 Melody mode</Text>
               </View>
-            ))}
+            )}
           </View>
+
+          <View style={s.sentCardBody}>
+            {mode === 'reading' ? (
+              <Text style={s.sentCardText}>
+                {words.map((word, i) => (
+                  <Text key={i} style={
+                    i === wordIdx ? s.rCurrent :
+                    i < wordIdx  ? s.rSpoken  : undefined
+                  }>
+                    {word}{' '}
+                  </Text>
+                ))}
+              </Text>
+            ) : (
+              <Text style={s.sentCardText}>{SENTS[curSent]}</Text>
+            )}
+          </View>
+
+          {isPlaying && mode === 'melody' && (
+            <View style={s.melodyPlayingRow}>
+              {[0,1,2,3,4].map(i => (
+                <View key={i} style={[s.melBar, { animationDelay: `${i * 0.12}s` } as any]} />
+              ))}
+              <Text style={s.melodyPlayingTxt}>Playing in melody…</Text>
+            </View>
+          )}
         </View>
 
         {/* Sentence list */}
@@ -439,86 +423,210 @@ export default function LearnScreen() {
 
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.bg },
-  topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 6, gap: 8 },
+
+  // Top bar
+  topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingBottom: 8, paddingTop: 4, gap: 10 },
   backBtn: { padding: 4 },
-  titleTxt: { flex: 1, fontWeight: '800', fontSize: 13, color: Colors.textPrimary },
-  voiceBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: Colors.tealLight, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 },
-  voiceDot: { width: 5, height: 5, borderRadius: 2.5, backgroundColor: Colors.teal },
-  voiceTxt: { fontSize: 11, fontWeight: '700', color: Colors.tealDark },
-  progWrap: { paddingHorizontal: 18, marginBottom: 8 },
-  progTrack: { height: 6, backgroundColor: Colors.bgSecondary, borderRadius: 3, overflow: 'hidden', marginBottom: 4 },
-  progFill: { height: '100%', borderRadius: 3, backgroundColor: Colors.purple },
-  progTxt: { textAlign: 'center', fontSize: 11, color: Colors.textSecondary, fontWeight: '600' },
-  modeSel: { flexDirection: 'row', backgroundColor: Colors.bgSecondary, borderRadius: 30, padding: 4, gap: 3, marginHorizontal: 18, marginBottom: 8, minWidth: '100%' },
-  modeBtn: { paddingVertical: 8, paddingHorizontal: 10, borderRadius: 26, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', gap: 4 },
-  modeBtnA: { backgroundColor: Colors.bg },
+  titleTxt: { flex: 1, fontWeight: '800', fontSize: 14, color: Colors.textPrimary, letterSpacing: -0.2 },
+  voiceBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5 },
+  voiceDot: { width: 6, height: 6, borderRadius: 3 },
+  voiceTxt: { fontSize: 11, fontWeight: '700' },
+
+  // Progress
+  progWrap: { paddingHorizontal: 18, marginBottom: 10 },
+  progTrack: { height: 8, backgroundColor: Colors.bgTertiary, borderRadius: 4, overflow: 'hidden', marginBottom: 5 },
+  progFill: { height: '100%', borderRadius: 4, backgroundColor: Colors.purple },
+  progTxt: {
+    textAlign: 'center', fontSize: 11, color: Colors.textSecondary,
+    fontWeight: '700', letterSpacing: 0.2,
+  },
+
+  // Mode selector
+  modeSel: {
+    flexDirection: 'row',
+    backgroundColor: Colors.bgSecondary,
+    borderRadius: 32,
+    padding: 4,
+    gap: 2,
+    marginHorizontal: 18,
+    marginBottom: 10,
+    minWidth: '100%',
+  },
+  modeBtn: {
+    paddingVertical: 9, paddingHorizontal: 11,
+    borderRadius: 28, alignItems: 'center',
+    flexDirection: 'row', justifyContent: 'center', gap: 5,
+  },
+  modeBtnA: {
+    backgroundColor: Colors.white,
+    shadowColor: Colors.textPrimary,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 2,
+  },
   modeTxt: { fontSize: 11, fontWeight: '800', color: Colors.textSecondary },
   modeTxtA: { color: Colors.purple },
   voiceReadyBadge: { borderRadius: 20, paddingHorizontal: 5, paddingVertical: 1 },
   voiceReadyBadgeTxt: { fontSize: 9, fontWeight: '900' },
-  premLockBadge: { width: 13, height: 13, borderRadius: 7, backgroundColor: Colors.bgTertiary, alignItems: 'center', justifyContent: 'center' },
-  // Voice mode status card
-  voiceStatusCard: { borderRadius: 16, borderWidth: 0.5, padding: 13, marginBottom: 14 },
+  premLockBadge: {
+    width: 14, height: 14, borderRadius: 7,
+    backgroundColor: Colors.bgTertiary,
+    alignItems: 'center', justifyContent: 'center',
+  },
+
+  // Voice status card
+  voiceStatusCard: { borderRadius: 18, borderWidth: 0.5, padding: 14, marginBottom: 14 },
   voiceStatusRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  voiceStatusEmoji: { fontSize: 28 },
+  voiceStatusEmoji: { fontSize: 30 },
   voiceStatusTitle: { fontSize: 13, fontWeight: '800', marginBottom: 2 },
   voiceStatusSub: { fontSize: 11, opacity: 0.75 },
-  voiceSetupBtn: { borderRadius: 20, paddingHorizontal: 13, paddingVertical: 6 },
+  voiceSetupBtn: { borderRadius: 20, paddingHorizontal: 14, paddingVertical: 7 },
   voiceSetupBtnTxt: { fontSize: 11, fontWeight: '800', color: '#fff' },
+
   scroll: { flex: 1, paddingHorizontal: 18 },
-  mascotRow: { alignItems: 'center', gap: 9, marginBottom: 12 },
-  mascot: { fontSize: 46 },
-  bubble: { backgroundColor: Colors.bgSecondary, borderRadius: 14, paddingHorizontal: 15, paddingVertical: 10, maxWidth: 260 },
-  bubbleTxt: { fontSize: 12, fontWeight: '600', color: Colors.textPrimary, textAlign: 'center', lineHeight: 18 },
-  // unified memory card
-  memCard: { borderRadius: 18, borderWidth: 0.5, borderColor: Colors.borderTertiary, marginBottom: 14, overflow: 'hidden' },
-  memPageSection: { backgroundColor: '#FAFAF8', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 14 },
-  memPageLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  memPageLabelTxt: { fontSize: 10, fontWeight: '800', color: Colors.textTertiary, textTransform: 'uppercase', letterSpacing: 0.4 },
-  memSentBadge: { backgroundColor: Colors.amberLight, borderRadius: 20, paddingHorizontal: 9, paddingVertical: 3 },
-  memSentBadgeTxt: { fontSize: 10, fontWeight: '800', color: Colors.amberDark },
-  memPageBody: { borderLeftWidth: 3, borderLeftColor: Colors.amber, paddingLeft: 12 },
-  memSentText: { fontSize: 15, fontWeight: '600', color: Colors.textPrimary, lineHeight: 28 },
+
+  // Mascot
+  mascotRow: { alignItems: 'center', gap: 10, marginBottom: 14 },
+  mascot: { fontSize: 48 },
+  bubble: {
+    backgroundColor: Colors.bgSecondary,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 11,
+    maxWidth: 270,
+    borderWidth: 1,
+    borderColor: Colors.borderTertiary,
+  },
+  bubbleTxt: { fontSize: 12, fontWeight: '600', color: Colors.textPrimary, textAlign: 'center', lineHeight: 19 },
+
+  // Sentence card (replaces old two-section memory card)
+  sentCard: {
+    backgroundColor: Colors.white,
+    borderRadius: 20,
+    borderWidth: 1, borderColor: Colors.borderTertiary,
+    marginBottom: 14,
+    overflow: 'hidden',
+    shadowColor: Colors.textPrimary,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  sentCardHeader: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+    paddingHorizontal: 16, paddingTop: 13, paddingBottom: 10,
+    borderBottomWidth: 1, borderBottomColor: Colors.borderTertiary,
+  },
+  sentCardBadgeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  sentCardLabel: { fontSize: 10, fontWeight: '800', color: Colors.textTertiary, textTransform: 'uppercase', letterSpacing: 0.5 },
+  sentNumBadge: { backgroundColor: Colors.amberLight, borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 },
+  sentNumBadgeTxt: { fontSize: 10, fontWeight: '800', color: Colors.amberDark },
+  melodyActivePill: {
+    backgroundColor: Colors.purpleLight, borderRadius: 20,
+    paddingHorizontal: 10, paddingVertical: 3,
+  },
+  melodyActiveTxt: { fontSize: 10, fontWeight: '800', color: Colors.purpleDark },
+  sentCardBody: {
+    borderLeftWidth: 3, borderLeftColor: Colors.purple,
+    marginHorizontal: 16, marginVertical: 16,
+    paddingLeft: 14,
+  },
+  sentCardText: { fontSize: 16, fontWeight: '600', color: Colors.textPrimary, lineHeight: 30 },
   rSpoken: { backgroundColor: Colors.purpleLight, color: Colors.purpleDark, borderRadius: 4, overflow: 'hidden' },
   rCurrent: { backgroundColor: Colors.purple, color: '#fff', borderRadius: 4, overflow: 'hidden' },
-  memDivider: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FAFAF8', borderTopWidth: 0.5, borderTopColor: Colors.borderTertiary },
-  memDivLine: { flex: 1, height: 0.5, backgroundColor: 'rgba(124,111,224,0.25)', marginHorizontal: 8 },
-  memDivBadge: { backgroundColor: Colors.purpleLight, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5, marginVertical: 8 },
-  memDivTxt: { fontSize: 10, fontWeight: '800', color: Colors.purpleDark },
-  memMelSection: { backgroundColor: Colors.purpleLight, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 14 },
-  memLyricRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 6, paddingVertical: 7, borderRadius: 10, marginBottom: 3 },
-  memLyricRowHL: { backgroundColor: 'rgba(124,111,224,0.25)' },
-  memNote: { fontSize: 15, color: 'rgba(124,111,224,0.35)', width: 18, flexShrink: 0 },
-  memNoteHL: { color: Colors.purple },
-  memLyricTxt: { fontSize: 14, fontWeight: '700', color: Colors.purpleDark, lineHeight: 22, flex: 1 },
-  memLyricTxtHL: { color: Colors.purpleDark },
-  sentItem: { padding: 11, borderRadius: 12, marginBottom: 7, flexDirection: 'row', gap: 8, alignItems: 'flex-start', borderWidth: 0.5, borderColor: 'transparent' },
-  sentActive: { backgroundColor: Colors.purpleLight, borderColor: 'rgba(124,111,224,0.3)' },
+  melodyPlayingRow: {
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: 16, paddingBottom: 14,
+  },
+  melBar: {
+    width: 3, height: 14, borderRadius: 2,
+    backgroundColor: Colors.purple, opacity: 0.5,
+  },
+  melodyPlayingTxt: { fontSize: 11, fontWeight: '700', color: Colors.purple, marginLeft: 4 },
+
+  // Sentence list
+  sentItem: {
+    padding: 12, borderRadius: 14, marginBottom: 7,
+    flexDirection: 'row', gap: 8, alignItems: 'flex-start',
+    borderWidth: 0.5, borderColor: 'transparent',
+  },
+  sentActive: { backgroundColor: Colors.purpleLight, borderColor: `${Colors.purple}33` },
   sentIdle: { backgroundColor: Colors.bgSecondary },
-  sentAccent: { width: 3, minHeight: 18, borderRadius: 2, backgroundColor: Colors.purple, alignSelf: 'stretch', marginTop: 2, flexShrink: 0 },
+  sentAccent: {
+    width: 3, minHeight: 18, borderRadius: 2,
+    backgroundColor: Colors.purple, alignSelf: 'stretch',
+    marginTop: 2, flexShrink: 0,
+  },
   sentTxt: { fontSize: 13, lineHeight: 20, flex: 1 },
-  controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 18, paddingVertical: 5 },
-  ctrlBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: 0.5, borderColor: Colors.borderSecondary, backgroundColor: Colors.bgSecondary, alignItems: 'center', justifyContent: 'center' },
-  playBtn: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
-  actionRow: { flexDirection: 'row', gap: 8, paddingHorizontal: 18, paddingTop: 4, paddingBottom: 14 },
-  actionBtn: { flex: 1, padding: 11, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  actionOutline: { borderWidth: 0.5, borderColor: Colors.borderSecondary },
+
+  // Playback controls
+  controls: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 14, paddingHorizontal: 18, paddingVertical: 10,
+  },
+  ctrlBtn: {
+    width: 50, height: 50, borderRadius: 25,
+    backgroundColor: Colors.bgSecondary,
+    borderWidth: 1, borderColor: Colors.borderTertiary,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  playBtn: {
+    width: 72, height: 72, borderRadius: 36,
+    alignItems: 'center', justifyContent: 'center',
+    shadowColor: Colors.purple,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+
+  // Action row
+  actionRow: {
+    flexDirection: 'row', gap: 10,
+    paddingHorizontal: 18, paddingTop: 6, paddingBottom: 16,
+  },
+  actionBtn: {
+    flex: 1, paddingVertical: 13,
+    borderRadius: 16, alignItems: 'center', justifyContent: 'center',
+  },
+  actionOutline: { borderWidth: 1.5, borderColor: Colors.borderTertiary, backgroundColor: Colors.bgSecondary },
   actionPurple: { backgroundColor: Colors.purple },
   actionDark: { fontSize: 13, fontWeight: '800', color: Colors.textPrimary },
   actionWhite: { fontSize: 13, fontWeight: '800', color: '#fff' },
 
-  pageCard: { backgroundColor: '#FAFAF8', borderRadius: 16, borderWidth: 0.5, borderColor: Colors.borderTertiary, marginBottom: 14, overflow: 'hidden' },
-  pageHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 11 },
+  // Source page card
+  pageCard: {
+    backgroundColor: Colors.white,
+    borderRadius: 18, borderWidth: 0.5,
+    borderColor: Colors.borderTertiary,
+    marginBottom: 14, overflow: 'hidden',
+  },
+  pageHeader: {
+    flexDirection: 'row', alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 14, paddingVertical: 12,
+  },
   pageHeaderLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   pageIcon: { fontSize: 22 },
   pageTitle: { fontSize: 12, fontWeight: '800', color: Colors.textPrimary },
   pageSub: { fontSize: 10, color: Colors.textTertiary, marginTop: 1 },
   pageToggleRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  pageHLBadge: { fontSize: 10, fontWeight: '800', color: Colors.amberDark, backgroundColor: Colors.amberLight, borderRadius: 20, paddingHorizontal: 8, paddingVertical: 2 },
-  pageBody: { borderTopWidth: 0.5, borderTopColor: Colors.borderTertiary, paddingHorizontal: 14, paddingTop: 12, paddingBottom: 10 },
+  pageHLBadge: {
+    fontSize: 10, fontWeight: '800', color: Colors.amberDark,
+    backgroundColor: Colors.amberLight, borderRadius: 20,
+    paddingHorizontal: 8, paddingVertical: 2,
+  },
+  pageBody: {
+    borderTopWidth: 0.5, borderTopColor: Colors.borderTertiary,
+    paddingHorizontal: 14, paddingTop: 12, paddingBottom: 12,
+  },
   pageText: { fontSize: 13, lineHeight: 26, color: Colors.textSecondary },
   pagePlain: { color: Colors.textSecondary, fontWeight: '500' },
-  pageHL: { backgroundColor: Colors.amberLight, color: Colors.amberDark, fontWeight: '800', borderRadius: 4, overflow: 'hidden' },
+  pageHL: {
+    backgroundColor: Colors.amberLight, color: Colors.amberDark,
+    fontWeight: '800', borderRadius: 4, overflow: 'hidden',
+  },
   pageFooter: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 10 },
   pageFooterDot: { width: 5, height: 5, borderRadius: 3 },
   pageFooterTxt: { fontSize: 10, color: Colors.textTertiary, fontWeight: '500' },
