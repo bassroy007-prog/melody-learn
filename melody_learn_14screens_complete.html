@@ -1,0 +1,1062 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,button,input{font-family:'Nunito',var(--font-sans),sans-serif}
+:root{
+  /* Electric indigo palette — matches Colors.ts */
+  --pu:#5B4FE9;--pul:#EEEDFE;--pud:#2D257A;--pum:#7C6CF0;
+  --te:#10B981;--tel:#D1FAE5;--ted:#065F46;
+  --co:#F43F5E;--col:#FFE4E8;--cod:#9F1239;
+  --am:#F59E0B;--aml:#FEF3C7;--amd:#78350F;
+  --pk:#8B5CF6;--pkl:#EDE9FE;--pkd:#4C1D95;
+  --bg:#FAFBFF;--bg2:#F0F1FA;--bg3:#E8EAF6;
+  --tx1:#1E1B4B;--tx2:#4B5563;--tx3:#9CA3AF;
+  --bd1:#D1D5DB;--bd2:#E8EAF6;
+  /* Compat aliases for legacy inline styles */
+  --color-text-primary:#1E1B4B;
+  --color-text-secondary:#4B5563;
+  --color-text-tertiary:#9CA3AF;
+  --color-background-primary:#FAFBFF;
+  --color-background-secondary:#F0F1FA;
+  --color-border-primary:#D1D5DB;
+  --color-border-secondary:#D1D5DB;
+  --color-border-tertiary:#E8EAF6;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}65%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes waveA{0%,100%{height:4px}50%{height:var(--wh,20px)}}
+@keyframes recP{0%,100%{box-shadow:0 0 0 0 rgba(216,90,48,.5)}50%{box-shadow:0 0 0 16px rgba(216,90,48,0)}}
+@keyframes confF{0%{transform:translateY(-8px) rotate(0);opacity:1}100%{transform:translateY(300px) rotate(560deg);opacity:0}}
+@keyframes bGrow{from{width:0}to{width:var(--bw,60%)}}
+@keyframes cntUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scanLine{0%{top:8%}50%{top:88%}100%{top:8%}}
+@keyframes glowPu{0%,100%{box-shadow:0 0 0 0 rgba(124,111,224,.4)}50%{box-shadow:0 0 0 14px rgba(124,111,224,0)}}
+@keyframes keyGlow{0%,100%{border-color:rgba(124,111,224,.3)}50%{border-color:rgba(124,111,224,.75)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}
+@keyframes wordHL{from{background:rgba(124,111,224,.15)}to{background:rgba(124,111,224,.3)}}
+@keyframes shimmer{0%,100%{opacity:.55}50%{opacity:1}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.shell{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0 28px;background:#F5F4FF}
+.nav-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:720px}
+.nb{padding:7px 12px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;border:1.5px solid var(--bd1);background:#fff;color:var(--tx2);transition:all .15s}
+.nb:hover,.nb.on{background:var(--pu);color:#fff;border-color:var(--pu)}
+
+.phone{width:375px;background:var(--bg);border-radius:44px;border:1.5px solid var(--bd1);overflow:hidden;display:flex;flex-direction:column;min-height:750px;position:relative;box-shadow:0 20px 60px rgba(91,79,233,.18)}
+.sbar{display:flex;justify-content:space-between;padding:14px 24px 5px;font-size:11px;font-weight:800;color:var(--tx3)}
+.sbar-dark{display:flex;justify-content:space-between;padding:14px 24px 5px;font-size:11px;font-weight:800;color:rgba(255,255,255,.5)}
+.scr{display:none;flex-direction:column;flex:1;overflow:hidden}
+.scr.on{display:flex;animation:fadeUp .22s ease}
+.scroll{flex:1;overflow-y:auto;padding:0 18px 18px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* Shadow tab bar — no border */
+.bnav{display:flex;background:#fff;padding:9px 4px 16px;box-shadow:0 -4px 20px rgba(30,27,75,.07)}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;cursor:pointer;padding:5px 2px;color:var(--tx3);transition:all .2s}
+.bni.a{color:var(--pu)}
+.bnic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.bni.a .bnic{background:var(--pul)}
+.bni i{font-size:20px} .bni span{font-size:10px;font-weight:700}
+
+/* Modern buttons */
+.btn{width:100%;padding:14px 16px;border-radius:16px;border:none;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn-p{background:var(--pu);color:#fff;box-shadow:0 4px 14px rgba(91,79,233,.28)}
+.btn-o{background:var(--bg2);border:1.5px solid var(--bd2);color:var(--tx1)}
+.btn-t{background:var(--te);color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.25)}
+.btn-am{background:var(--am);color:#fff;box-shadow:0 4px 14px rgba(245,158,11,.35)}
+
+/* White cards with shadow */
+.card{background:#fff;border-radius:18px;border:1px solid var(--bd2);padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(30,27,75,.05)}
+.tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;gap:3px}
+.tag-p{background:var(--pul);color:var(--pud)} .tag-t{background:var(--tel);color:var(--ted)} .tag-a{background:var(--aml);color:var(--amd)}
+
+/* 8px progress bar */
+.prog-track{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;background:var(--pu);transition:width .6s ease}
+
+.av{border-radius:50%;background:var(--pul);border:2px solid rgba(91,79,233,.2);display:flex;align-items:center;justify-content:center}
+
+/* Better speech bubble */
+.bubble{background:#fff;border-radius:18px;border:1px solid var(--bd2);padding:12px 16px;font-size:13px;font-weight:600;color:var(--tx1);text-align:center;max-width:260px;line-height:1.6;box-shadow:0 2px 8px rgba(30,27,75,.06)}
+
+.sent-card{background:#fff;border-radius:20px;border:1px solid var(--bd2);margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(30,27,75,.06)}
+.sent-card-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--bd2)}
+.sent-card-body{border-left:3px solid var(--pu);margin:16px;padding-left:14px;font-size:16px;font-weight:600;color:var(--tx1);line-height:1.85}
+.mel-active-pill{background:var(--pul);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;color:var(--pud)}
+.mel-playing-row{display:flex;align-items:center;gap:5px;padding:0 16px 14px}
+.mel-bar{width:3px;height:14px;border-radius:2px;background:var(--pu);opacity:.5}
+.mel-playing-row span{font-size:11px;font-weight:700;color:var(--pu);margin-left:4px}
+
+.rword{border-radius:5px;padding:1px 3px;display:inline;margin-right:4px;transition:all .15s}
+.rword.spoken{background:var(--pul);color:var(--pud)}
+.rword.current{background:var(--pu);color:#fff;animation:wordHL .3s ease}
+
+.sent-item{padding:12px 13px;border-radius:14px;margin-bottom:7px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;border:1px solid transparent;transition:all .2s}
+.sent-item.active{background:var(--pul);border-color:rgba(91,79,233,.25)}
+.sent-item.idle{background:var(--bg2)}
+.sent-acc{width:3px;min-height:18px;border-radius:2px;background:var(--pu);align-self:stretch;flex-shrink:0;margin-top:2px}
+
+/* Bigger controls */
+.ctrl{width:50px;height:50px;border-radius:25px;border:1px solid var(--bd2);background:var(--bg2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;color:var(--tx2)}
+.ctrl:active{transform:scale(.9)} .ctrl:hover{background:var(--pul);color:var(--pu)} .ctrl i{font-size:18px}
+/* Bigger play button with shadow */
+.play-main{width:72px;height:72px;border-radius:36px;border:none;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;transition:all .22s;box-shadow:0 6px 20px rgba(91,79,233,.35)}
+
+/* Mode selector — active pill with shadow */
+.mode-sel{display:flex;background:var(--bg2);border-radius:32px;padding:4px;gap:2px;margin-bottom:12px}
+.mode-btn{flex:1;padding:9px 6px;border-radius:28px;border:none;font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:var(--tx2);transition:all .22s;display:flex;align-items:center;justify-content:center;gap:5px}
+.mode-btn.a{background:#fff;color:var(--pu);box-shadow:0 1px 6px rgba(30,27,75,.1)}
+.mode-btn i{font-size:16px}
+
+/* Tab pills — active gets glow shadow */
+.ptab-btn{padding:9px 14px;border-radius:24px;font-size:12px;font-weight:800;cursor:pointer;border:1.5px solid var(--bd2);background:var(--bg2);color:var(--tx2);white-space:nowrap;transition:all .18s}
+.ptab-btn.a{background:var(--pu);color:#fff;border-color:var(--pu);box-shadow:0 3px 10px rgba(91,79,233,.3)}
+
+/* Better choice rows */
+.choice{padding:14px 15px;border-radius:16px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:13px;border:1.5px solid var(--bd2);background:#fff;font-size:13px;font-weight:700;color:var(--tx1);transition:all .2s;animation:fadeUp .2s ease both;box-shadow:0 1px 4px rgba(30,27,75,.04)}
+.choice:hover:not(.correct):not(.wrong){border-color:var(--pu);background:var(--pul);transform:translateY(-1px)}
+.choice.correct{border-color:var(--te);background:var(--tel);color:var(--ted)}
+.choice.wrong{border-color:var(--co);background:var(--col);color:var(--cod)}
+/* Bigger, rounder letter badge */
+.ch-b{width:32px;height:32px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--tx2);flex-shrink:0;transition:all .2s}
+.choice.correct .ch-b{background:var(--te);color:#fff}
+.choice.wrong .ch-b{background:var(--co);color:#fff}
+
+.wbar{width:3px;border-radius:2px;min-height:4px;background:var(--pu)}
+.wbar.live{animation:waveA .55s ease-in-out infinite}
+.rec-btn{border:none;cursor:pointer;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.rec-btn.idle{background:var(--pu);box-shadow:0 5px 16px rgba(91,79,233,.3)}
+.rec-btn.on{background:var(--co);animation:recP 1.1s infinite;box-shadow:0 5px 16px rgba(244,63,94,.3)}
+
+.conf-layer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:90}
+.cp{position:absolute;animation:confF 1.5s ease-in forwards}
+
+.sec-hdr{font-size:11px;font-weight:800;color:var(--tx3);letter-spacing:.07em;text-transform:uppercase;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+.strow{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:15px;margin-bottom:6px;background:#fff;border:1px solid var(--bd2);cursor:pointer;transition:background .15s;box-shadow:0 1px 4px rgba(30,27,75,.04)}
+.strow:hover{background:var(--bg2)}
+.stic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.tog{width:44px;height:25px;border-radius:13px;position:relative;cursor:pointer;transition:background .22s;flex-shrink:0}
+.tog-t{width:19px;height:19px;border-radius:50%;background:#fff;position:absolute;top:3px;transition:left .22s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+
+.key-input{width:100%;background:var(--bg2);border:1.5px solid var(--bd1);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;color:var(--tx1);font-family:'Nunito',sans-serif;transition:all .2s;outline:none;margin-bottom:8px}
+.key-input:focus{border-color:var(--pu);animation:keyGlow 1.5s ease infinite}
+.key-input.saved{border-color:var(--te);background:var(--tel);color:var(--ted)}
+.key-input.err{border-color:var(--co);background:var(--col)}
+
+/* White metric cards with shadow */
+.metric-card{background:#fff;border-radius:16px;padding:16px;text-align:center;transition:all .2s;border:1px solid var(--bd2);box-shadow:0 2px 8px rgba(30,27,75,.06)}
+.metric-n{font-size:26px;font-weight:900;letter-spacing:-.5px;animation:cntUp .4s ease}
+.metric-l{font-size:11px;font-weight:600;color:var(--tx2);margin-top:3px}
+.bar-row{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.bar-track{flex:1;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;animation:bGrow .8s ease both}
+
+.qdot{height:7px;border-radius:4px;background:var(--bg3);transition:all .3s;flex:1;margin:0 2px}
+.qdot.active{background:var(--pu)} .qdot.done{background:var(--te)} .qdot.wrong{background:var(--co)}
+
+.vrow{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:16px;margin-bottom:9px;cursor:pointer;border:1px solid var(--bd2);background:#fff;transition:all .2s;box-shadow:0 1px 4px rgba(30,27,75,.04)}
+.vrow.sel{background:var(--pul);border:1.5px solid rgba(91,79,233,.35)}
+.vrow:hover:not(.sel){background:var(--bg2)}
+
+.pfc{background:var(--pul);border-radius:20px;padding:16px;border:1px solid rgba(91,79,233,.18);margin-bottom:12px;transition:all .3s}
+.pfc-line{padding:7px 10px;border-radius:10px;margin-bottom:4px;font-size:13px;font-weight:700;color:var(--pud);display:flex;align-items:center;gap:8px;transition:all .22s}
+.pfc-line.hl{background:rgba(91,79,233,.18)}
+.pfc-line.hl .pfl{opacity:1}
+.pfl{width:3px;height:20px;background:var(--pu);border-radius:2px;flex-shrink:0;opacity:0;transition:opacity .22s}
+
+.spd-badge{font-size:12px;font-weight:900;color:var(--pu);padding:5px 12px;background:var(--pul);border-radius:20px;white-space:nowrap}
+
+/* Gradient share card */
+.share-card{background:linear-gradient(135deg,#5B4FE9,#7C6CF0);border-radius:24px;padding:22px;margin-bottom:18px}
+.feature-row{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:16px;margin-bottom:8px;background:#fff;border:1px solid var(--bd2);animation:slideIn .3s ease both;box-shadow:0 1px 4px rgba(30,27,75,.04)}
+</style>
+
+<h2 class="sr-only">Melody Learn — complete 14-screen premium app: Home, Scan, Processing, Learn (3 modes), Practice (Full Melody, Repeat, Fill-in, Speed), Feedback, Quiz (5 questions), Profile, Parent Dashboard, Voice Record, Share, Premium Paywall, Settings</h2>
+
+<div class="shell">
+<div class="nav-row" id="nav-row">
+  <button class="nb on" onclick="go('home')">Home</button>
+  <button class="nb" onclick="go('scan')">Scan</button>
+  <button class="nb" onclick="go('learn')">Learn</button>
+  <button class="nb" onclick="go('practice')">Practice</button>
+  <button class="nb" onclick="go('feedback')">Feedback</button>
+  <button class="nb" onclick="go('quiz')">Quiz (5 Qs)</button>
+  <button class="nb" onclick="go('profile')">Profile</button>
+  <button class="nb" onclick="go('parent')">Parent dashboard</button>
+  <button class="nb" onclick="go('voicerec')">Voice record</button>
+  <button class="nb" onclick="go('share')">Share</button>
+  <button class="nb" onclick="go('paywall')">Premium</button>
+  <button class="nb" onclick="go('settings')">Settings</button>
+  <button class="nb" onclick="go('streak')">Streak</button>
+  <button class="nb" onclick="go('process')">Processing</button>
+</div>
+
+<div class="phone" id="phone">
+
+<!-- ═══════ HOME ═══════ -->
+<div class="scr on" id="s-home">
+  <!-- Gradient hero — no status bar on top, hero IS the top -->
+  <div style="background:linear-gradient(135deg,#5B4FE9,#7C6CF0,#A89AF8);padding:52px 20px 28px;border-radius:0 0 32px 32px;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+      <div><div style="font-size:12px;color:rgba(255,255,255,.75);font-weight:600" id="greet">Good morning, Arjun! 👋</div><div style="font-size:24px;font-weight:900;color:#fff;line-height:1.2;letter-spacing:-.4px">Let's learn<br>something new</div></div>
+      <button onclick="go('parent')" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 13px;color:#fff;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:5px"><i class="ti ti-chart-bar" style="font-size:12px" aria-hidden="true"></i> Parent</button>
+    </div>
+    <!-- Mascot + bubble inside hero -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:16px">
+      <div style="width:76px;height:76px;background:rgba(255,255,255,.2);border-radius:38px;border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:34px;animation:pulse 2.8s ease-in-out infinite">&#x1F9D1;&#x200D;&#x1F3EB;</div>
+      <div style="background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:10px 16px;font-size:12px;font-weight:700;color:#fff;text-align:center;max-width:260px">Ready to learn with music today? 🎵</div>
+    </div>
+    <!-- Stats row inside hero -->
+    <div style="display:flex;gap:8px">
+      <div style="flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:#fff">12</div><div style="font-size:10px;color:rgba(255,255,255,.8);font-weight:700">Lessons</div>
+      </div>
+      <div style="flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:#fff">84%</div><div style="font-size:10px;color:rgba(255,255,255,.8);font-weight:700">Accuracy</div>
+      </div>
+      <div style="flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px;text-align:center;cursor:pointer" onclick="go('streak')">
+        <div style="font-size:20px;font-weight:900;color:#fff">🔥 7</div><div style="font-size:10px;color:rgba(255,255,255,.8);font-weight:700">Streak</div>
+      </div>
+    </div>
+    <!-- Voice active pill -->
+    <div style="display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 14px;margin-top:14px;width:fit-content">
+      <div style="width:7px;height:7px;border-radius:50%;background:#4DFFA0;box-shadow:0 0 6px #4DFFA0"></div>
+      <span style="font-size:12px;font-weight:700;color:#fff">👩 Mom's Voice · active</span>
+    </div>
+  </div>
+
+  <div class="scroll" style="padding-top:18px">
+    <button class="btn btn-p" style="margin-bottom:9px" onclick="go('scan')"><i class="ti ti-camera" aria-hidden="true"></i> Scan a textbook page</button>
+    <button class="btn btn-o" style="margin-bottom:22px" onclick="go('learn')"><i class="ti ti-player-play" aria-hidden="true"></i> Continue last lesson</button>
+    <div style="display:flex;justify-content:space-between;margin-bottom:11px"><span style="font-weight:900;font-size:15px;color:var(--color-text-primary)">Recent lessons</span><span style="font-size:12px;color:var(--pu);font-weight:700;cursor:pointer">See all</span></div>
+    ${[['&#x1F4DA;','Plants & Photosynthesis','Science · 5 sentences',80,'pul'],['&#x1F30A;','The Water Cycle','Geography · done',100,'tel'],['&#x1F522;','Addition & Subtraction','Maths · 40%',40,'aml']].map(([e,t,s,p,bg],i)=>`
+    <div class="card" style="cursor:pointer;animation:fadeUp ${.3+i*.1}s ease" onclick="go('learn')">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div style="width:44px;height:44px;background:var(--${bg});border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${e}</div>
+        <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:13px;color:var(--color-text-primary)">${t}</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">${s}</div></div>
+        <span class="tag ${p===100?'tag-t':'tag-p'}">${p===100?'Done ✓':'Resume →'}</span>
+      </div>
+      ${p<100?`<div class="prog-track" style="margin-top:11px"><div class="prog-fill" style="width:${p}%"></div></div>`:''}</div>`).join('')}
+  </div>
+  <div class="bnav">
+    <button class="bni a" onclick="go('home')"><div class="bnic"><i class="ti ti-home" aria-hidden="true"></i></div><span>Home</span></button>
+    <button class="bni" onclick="go('learn')"><div class="bnic"><i class="ti ti-book" aria-hidden="true"></i></div><span>Learn</span></button>
+    <button class="bni" onclick="go('practice')"><div class="bnic"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i></div><span>Practice</span></button>
+    <button class="bni" onclick="go('profile')"><div class="bnic"><i class="ti ti-user" aria-hidden="true"></i></div><span>Profile</span></button>
+  </div>
+</div>
+
+<!-- ═══════ SCAN ═══════ -->
+<div class="scr" id="s-scan">
+  <div style="flex:1;background:#070612;display:flex;flex-direction:column;position:relative;overflow:hidden">
+    <div class="sbar-dark"></div>
+    <div style="display:flex;align-items:center;padding:8px 16px;gap:10px">
+      <button onclick="go('home')" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-arrow-left" style="font-size:18px" aria-hidden="true"></i></button>
+      <span style="flex:1;text-align:center;font-size:15px;font-weight:800;color:#fff">Scan page</span>
+      <button style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.7);cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-bolt" style="font-size:17px" aria-hidden="true"></i></button>
+    </div>
+    <div style="display:flex;justify-content:center;gap:8px;padding:0 0 12px">
+      <button id="sm-single" onclick="setScanMode('single')" style="padding:6px 16px;border-radius:20px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:12px;font-weight:800;cursor:pointer">Single page</button>
+      <button id="sm-multi" onclick="setScanMode('multi')" style="padding:6px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.6);font-size:12px;font-weight:800;cursor:pointer">Multi-page</button>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:0 28px">
+      <div style="position:relative;width:100%;max-width:300px;aspect-ratio:3/4">
+        <div style="position:absolute;inset:0;border-radius:18px;overflow:hidden">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0f0d1e,#141224,#0a0916);position:relative">
+            <div style="position:absolute;inset:0;opacity:.07">${[1,2,3].map(i=>`<div style="position:absolute;left:${i*33}%;top:0;bottom:0;width:1px;background:#fff"></div>`).join('')}${[1,2].map(i=>`<div style="position:absolute;top:${i*33}%;left:0;right:0;height:1px;background:#fff"></div>`).join('')}</div>
+            <div style="position:absolute;inset:18px;opacity:.1">${Array.from({length:8},(_,i)=>`<div style="height:3px;background:#fff;border-radius:2px;margin-bottom:${8+i%3*4}px;width:${65+i*4%28}%"></div>`).join('')}</div>
+            <div style="position:absolute;left:8px;right:8px;height:2px;background:linear-gradient(90deg,transparent,var(--pu),rgba(124,111,224,.5),transparent);border-radius:1px;animation:scanLine 2.2s ease-in-out infinite;top:8%"></div>
+            <div style="position:absolute;left:8px;right:8px;height:28px;background:linear-gradient(180deg,rgba(124,111,224,.1),transparent);border-radius:2px;animation:scanLine 2.2s ease-in-out infinite;top:8%"></div>
+          </div>
+        </div>
+        <div style="position:absolute;top:-2px;left:-2px;width:26px;height:26px;border-top:3px solid var(--pu);border-left:3px solid var(--pu);border-radius:4px 0 0 0"></div>
+        <div style="position:absolute;top:-2px;right:-2px;width:26px;height:26px;border-top:3px solid var(--pu);border-right:3px solid var(--pu);border-radius:0 4px 0 0"></div>
+        <div style="position:absolute;bottom:-2px;left:-2px;width:26px;height:26px;border-bottom:3px solid var(--pu);border-left:3px solid var(--pu);border-radius:0 0 0 4px"></div>
+        <div style="position:absolute;bottom:-2px;right:-2px;width:26px;height:26px;border-bottom:3px solid var(--pu);border-right:3px solid var(--pu);border-radius:0 0 4px 0"></div>
+        <div style="position:absolute;bottom:12px;left:0;right:0;text-align:center"><div style="display:inline-block;background:rgba(0,0,0,.55);border-radius:20px;padding:5px 13px"><span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.8)">Point at textbook page</span></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:10px 24px"><div style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,111,224,.2);border-radius:20px;padding:5px 13px;border:0.5px solid rgba(124,111,224,.3)"><i class="ti ti-info-circle" style="font-size:13px;color:rgba(255,255,255,.7)" aria-hidden="true"></i><span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.7)">AI reads text automatically</span></div></div>
+    <div style="padding:12px 24px 42px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <button onclick="go('process')" style="display:flex;flex-direction:column;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:none;border-radius:16px;padding:11px 18px;cursor:pointer"><i class="ti ti-photo" style="font-size:22px;color:#fff" aria-hidden="true"></i><span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.75)">Gallery</span></button>
+        <button onclick="go('process')" aria-label="Take photo" style="width:76px;height:76px;border-radius:50%;background:transparent;border:3px solid rgba(255,255,255,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:glowPu 2s ease-in-out infinite">
+          <div style="width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><i class="ti ti-camera" style="font-size:26px;color:#07061a" aria-hidden="true"></i></div>
+        </button>
+        <button onclick="demoScan()" style="display:flex;flex-direction:column;align-items:center;gap:5px;background:rgba(124,111,224,.25);border:1px solid rgba(124,111,224,.4);border-radius:16px;padding:11px 18px;cursor:pointer"><i class="ti ti-sparkles" style="font-size:22px;color:var(--pu)" aria-hidden="true"></i><span style="font-size:11px;font-weight:700;color:rgba(200,195,240,.9)">Demo</span></button>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        ${['&#x1F4DA;','&#x1F30A;','&#x1F522;'].map((e,i)=>`<div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.08);border:0.5px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer" onclick="demoScan()">${e}</div>`).join('')}
+      </div>
+      <div style="text-align:center;margin-top:7px"><span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.3)">Recent scans</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PROCESSING ═══════ -->
+<div class="scr" id="s-process">
+  <!-- Indigo gradient hero -->
+  <div style="background:linear-gradient(135deg,#5B4FE9,#7C6CF0);padding:36px 22px 28px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div style="width:92px;height:92px;background:rgba(255,255,255,.18);border-radius:46px;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:46px;animation:pulse 1.2s ease-in-out infinite">&#x1F9D1;&#x200D;&#x1F3EB;</div>
+    <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:10px 18px;font-size:13px;font-weight:700;color:#fff;text-align:center">Turning your lesson into music! 🎶</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;padding:22px 22px 24px">
+    <div style="font-size:11px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px">Processing…</div>
+    <div style="width:100%" id="proc-steps">
+      <div class="card" id="ps0" style="display:flex;align-items:center;gap:13px;padding:14px 15px;margin-bottom:10px;background:var(--tel);border-color:rgba(16,185,129,.3)">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(29,158,117,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="font-size:17px;color:var(--te)" aria-hidden="true"></i></div>
+        <div><div style="font-weight:800;font-size:13px;color:var(--te)">Reading text from page</div><div style="font-size:11px;color:var(--color-text-secondary)">ML Kit OCR complete</div></div>
+      </div>
+      <div class="card" id="ps1" style="display:flex;align-items:center;gap:13px;padding:13px 15px;margin-bottom:9px;background:var(--pul);border-color:rgba(124,111,224,.3)">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(124,111,224,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:pulse 1s infinite"><i class="ti ti-music" style="font-size:17px;color:var(--pu)" aria-hidden="true"></i></div>
+        <div><div style="font-weight:800;font-size:13px;color:var(--pu)">AI writing melody songs…</div><div style="font-size:11px;color:var(--color-text-secondary)">GPT-4o creating Twinkle-style lyrics</div></div>
+      </div>
+      <div class="card" id="ps2" style="display:flex;align-items:center;gap:13px;padding:13px 15px;margin-bottom:9px;background:var(--color-background-secondary)">
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-brain" style="font-size:17px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div>
+        <div><div style="font-weight:800;font-size:13px;color:var(--color-text-secondary)">Building quiz + summary</div><div style="font-size:11px;color:var(--color-text-secondary)">5 questions with hints</div></div>
+      </div>
+      <div class="card" id="ps3" style="display:flex;align-items:center;gap:13px;padding:13px 15px;background:var(--color-background-secondary)">
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-volume" style="font-size:17px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div>
+        <div><div style="font-weight:800;font-size:13px;color:var(--color-text-secondary)">Preparing voice engine</div><div style="font-size:11px;color:var(--color-text-secondary)">Initialising melody playback</div></div>
+      </div>
+    </div>
+    <div id="proc-wave" style="display:flex;gap:4px;align-items:center;justify-content:center;margin-top:20px;height:28px"></div>
+  </div>
+</div>
+
+<!-- ═══════ LEARN — 3 MODES ═══════ -->
+<div class="scr" id="s-learn">
+  <div class="sbar"><span>9:41</span><span>●●●●</span></div>
+  <div style="padding:0 16px 8px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <button onclick="stopAll();go('home')" style="background:none;border:none;cursor:pointer;color:var(--color-text-secondary)"><i class="ti ti-arrow-left" style="font-size:20px" aria-hidden="true"></i></button>
+      <span style="flex:1;font-weight:800;font-size:13px;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Plants &amp; Photosynthesis</span>
+      <div style="display:inline-flex;align-items:center;gap:5px;background:var(--tel);border-radius:20px;padding:4px 10px"><div style="width:5px;height:5px;border-radius:50%;background:var(--te);animation:pulse 2s infinite"></div><span style="font-size:11px;font-weight:700;color:var(--ted)">&#x1F469; Mom</span></div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="lrn-prog" style="width:20%"></div></div>
+    <div style="text-align:center;font-size:11px;color:var(--color-text-secondary);margin-top:4px;font-weight:600" id="lrn-ctr">Sentence 1 of 5</div>
+    <div class="mode-sel" style="margin-top:10px">
+      <button class="mode-btn a" id="rm-melody" onclick="setMode('melody')"><i class="ti ti-music" aria-hidden="true"></i> Melody</button>
+      <button class="mode-btn" id="rm-reading" onclick="setMode('reading')"><i class="ti ti-book-open" aria-hidden="true"></i> Reading</button>
+      <button class="mode-btn" id="rm-normal" onclick="setMode('normal')"><i class="ti ti-volume" aria-hidden="true"></i> Normal</button>
+    </div>
+  </div>
+  <div id="lrn-wave" style="display:none;justify-content:center;gap:3px;align-items:center;padding:2px 0;height:24px"></div>
+  <div class="scroll">
+    <div id="mel-view">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:12px">
+        <div class="av" id="lrn-av" style="width:56px;height:56px;font-size:26px">&#x1F9D1;&#x200D;&#x1F3EB;</div>
+        <div class="bubble" id="lrn-msg">Tap play to hear the melody! &#x1F3B5;</div>
+      </div>
+      <div class="sent-card" id="mel-sent-card">
+        <div class="sent-card-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:10px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px">📄 Scanned sentence</span>
+            <span style="background:var(--aml);border-radius:20px;padding:3px 8px;font-size:10px;font-weight:800;color:var(--amd)" id="mel-num-badge">1 / 5</span>
+          </div>
+          <div class="mel-active-pill">🎵 Melody mode</div>
+        </div>
+        <div class="sent-card-body" id="mel-sent-text">Plants are living organisms that make their own food using photosynthesis.</div>
+        <div class="mel-playing-row" id="mel-playing-row" style="display:none">
+          <div class="mel-bar"></div><div class="mel-bar"></div><div class="mel-bar"></div><div class="mel-bar"></div><div class="mel-bar"></div>
+          <span>Playing in melody…</span>
+        </div>
+      </div>
+      <div id="sent-list"></div>
+    </div>
+    <div id="reading-view" style="display:none">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:12px">
+        <div class="av" style="width:56px;height:56px;font-size:26px">&#x1F4D6;</div>
+        <div class="bubble">Follow each word as it is read aloud</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:16px;padding:18px;border:0.5px solid var(--color-border-tertiary);margin-bottom:12px;font-size:15px;font-weight:600;color:var(--color-text-primary);line-height:2.2"><div id="read-words"></div></div>
+      <div style="background:var(--pul);border-radius:12px;padding:11px 14px;border:0.5px solid rgba(124,111,224,.2);font-size:12px;font-weight:600;color:var(--pud);display:flex;align-items:center;gap:6px;margin-bottom:12px"><i class="ti ti-settings" style="font-size:14px" aria-hidden="true"></i> Speed: <strong id="read-spd-badge">slightly slow</strong> — adjust in Settings</div>
+      <div id="reading-sent-list"></div>
+    </div>
+    <div id="normal-view" style="display:none">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:12px">
+        <div class="av" style="width:56px;height:56px;font-size:26px">&#x1F50A;</div>
+        <div class="bubble">Natural speech — clear and calm</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:16px;padding:18px;margin-bottom:12px;border:0.5px solid var(--color-border-tertiary)"><div style="font-size:15px;font-weight:600;color:var(--color-text-primary);line-height:1.9" id="norm-text">Plants are living organisms that make their own food using photosynthesis.</div></div>
+      <div style="background:var(--aml);border-radius:12px;padding:11px 14px;border:0.5px solid rgba(186,117,23,.2);font-size:12px;font-weight:600;color:var(--amd);display:flex;align-items:center;gap:6px;margin-bottom:12px"><i class="ti ti-settings" style="font-size:14px" aria-hidden="true"></i> Speed: <strong id="norm-spd-badge">slightly slow</strong> — adjust in Settings</div>
+      <div id="normal-sent-list"></div>
+    </div>
+  </div>
+  <div style="padding:5px 18px 3px;display:flex;justify-content:center;align-items:center;gap:10px">
+    <button class="ctrl" onclick="prevSent()"><i class="ti ti-player-skip-back" aria-hidden="true"></i></button>
+    <button class="play-main" id="play-btn" onclick="togglePlay()" style="background:var(--pu);box-shadow:0 6px 20px rgba(91,79,233,.38)"><i class="ti ti-player-play" id="play-ico" aria-hidden="true"></i></button>
+    <button class="ctrl" onclick="repeatSent()"><i class="ti ti-repeat" aria-hidden="true"></i></button>
+    <button class="ctrl" onclick="nextSent()"><i class="ti ti-player-skip-forward" aria-hidden="true"></i></button>
+  </div>
+  <div style="display:flex;gap:8px;padding:8px 18px 14px">
+    <button class="btn btn-o" style="flex:1;padding:11px 0;font-size:13px" onclick="stopAll();go('practice')">Practice &#x1F3AE;</button>
+    <button class="btn btn-p" style="flex:1;padding:11px 0;font-size:13px" onclick="stopAll();go('quiz')">Quiz (5 Qs)</button>
+  </div>
+</div>
+
+<!-- ═══════ PRACTICE ═══════ -->
+<div class="scr" id="s-practice">
+  <div class="sbar"><span>9:41</span><span>●●●●</span></div>
+  <div style="padding:0 16px 8px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <button onclick="go('learn')" style="background:none;border:none;cursor:pointer;color:var(--color-text-secondary)"><i class="ti ti-arrow-left" style="font-size:20px" aria-hidden="true"></i></button>
+      <span style="flex:1;font-weight:900;font-size:16px;color:var(--color-text-primary)">Practice</span>
+      <div style="background:var(--aml);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;color:var(--co)"><i class="ti ti-flame" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> 7 streak</div>
+    </div>
+    <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:3px">
+      <button class="ptab-btn a" id="pt0" onclick="setPTab(0)">&#x1F3B5; Full melody</button>
+      <button class="ptab-btn" id="pt1" onclick="setPTab(1)">&#x1F3A4; Repeat</button>
+      <button class="ptab-btn" id="pt2" onclick="setPTab(2)">&#x1F9E9; Fill in</button>
+      <button class="ptab-btn" id="pt3" onclick="setPTab(3)">&#x23F1; Speed</button>
+    </div>
+  </div>
+  <div class="scroll">
+    <!-- Full melody practice -->
+    <div id="ptab-0">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;margin:8px 0 14px">
+        <div class="av" id="pml-av" style="width:56px;height:56px;font-size:26px">&#x1F9D1;&#x200D;&#x1F3EB;</div>
+        <div class="bubble" id="pml-msg">Tap play — hear every sentence as a melody!</div>
+      </div>
+      <div id="pml-list"></div>
+      <div id="pml-wave" style="display:none;justify-content:center;gap:3px;align-items:center;margin:10px 0;height:28px"></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn btn-p" style="flex:2" id="pml-btn" onclick="togglePML()"><i class="ti ti-music" aria-hidden="true"></i> Play full lesson melody</button>
+        <button class="btn btn-o" style="flex:1;padding:13px 0" onclick="resetPML()"><i class="ti ti-rotate" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <!-- Repeat -->
+    <div id="ptab-1" style="display:none">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;margin:8px 0 14px">
+        <div class="av" id="pac-av" style="width:54px;height:54px;font-size:24px">&#x1F9D1;&#x200D;&#x1F3EB;</div>
+        <div class="bubble" id="pac-msg">Listen carefully, then repeat!</div>
+      </div>
+      <div style="background:var(--pul);border-radius:14px;padding:17px;border:0.5px solid rgba(124,111,224,.25);margin-bottom:14px;font-size:14px;font-weight:700;color:var(--pud);line-height:1.75;text-align:center">Plants are living organisms that make their own food using photosynthesis.</div>
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <button class="btn btn-o" style="flex:1;padding:11px 0;font-size:12px" onclick="playOnce('melody')"><i class="ti ti-music" aria-hidden="true"></i> Play melody</button>
+        <button class="btn btn-o" style="flex:1;padding:11px 0;font-size:12px" onclick="playOnce('normal')"><i class="ti ti-volume" aria-hidden="true"></i> Play normally</button>
+      </div>
+      <div id="pac-wave" style="display:none;justify-content:center;gap:3px;align-items:center;margin-bottom:14px;height:28px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px">
+        <button class="rec-btn idle" id="rec0" style="width:76px;height:76px;font-size:30px" onclick="toggleRec(0)" aria-label="Record"><i class="ti ti-microphone" aria-hidden="true"></i></button>
+        <span style="font-size:12px;font-weight:700;color:var(--color-text-secondary)" id="rec0-lbl">Tap to record your voice</span>
+        <div id="rec0-wave" style="display:none;justify-content:center;gap:3px;align-items:center;height:28px"></div>
+      </div>
+    </div>
+    <!-- Fill in -->
+    <div id="ptab-2" style="display:none">
+      <div style="font-weight:900;font-size:14px;color:var(--color-text-primary);margin:10px 0 13px">Fill in the missing words</div>
+      <div id="fill-area" style="background:var(--color-background-secondary);border-radius:14px;padding:17px;font-size:14px;line-height:2.7;color:var(--color-text-primary);margin-bottom:13px;border:0.5px solid var(--color-border-tertiary);font-weight:600">
+        Plants use <input id="f1" placeholder="?" style="width:95px;font-size:13px;text-align:center;padding:4px 8px;border-radius:8px;border:1.5px solid var(--pu);background:var(--pul);color:var(--pud)"> to produce food inside structures called <input id="f2" placeholder="?" style="width:120px;font-size:13px;text-align:center;padding:4px 8px;border-radius:8px;border:1.5px solid var(--pu);background:var(--pul);color:var(--pud)">.
+      </div>
+      <div id="fill-hint" style="display:none;background:var(--aml);border-radius:11px;padding:12px 14px;font-size:12px;font-weight:700;color:var(--amd);margin-bottom:12px"><i class="ti ti-bulb" style="font-size:14px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i> Answers: sunlight · chloroplasts</div>
+      <button class="btn btn-p" onclick="checkFill()"><i class="ti ti-check" aria-hidden="true"></i> Check answers</button>
+    </div>
+    <!-- Speed -->
+    <div id="ptab-3" style="display:none">
+      <div id="spd-start" style="text-align:center;padding:22px 0">
+        <i class="ti ti-clock" style="font-size:58px;color:var(--pu);display:block;margin-bottom:12px;animation:bounce 1.5s ease infinite" aria-hidden="true"></i>
+        <div style="font-size:19px;font-weight:900;color:var(--color-text-primary);margin-bottom:7px">Speed Challenge</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:28px">Answer 5 questions before time runs out!</div>
+        <button class="btn btn-p" onclick="startSpeed()"><i class="ti ti-player-play" aria-hidden="true"></i> Start challenge</button>
+      </div>
+      <div id="spd-game" style="display:none">
+        <div style="display:flex;gap:10px;margin-bottom:13px">
+          <div id="spd-tb" style="flex:1;background:var(--pul);border-radius:13px;padding:12px 0;text-align:center"><div style="font-size:24px;font-weight:900;color:var(--pu)" id="spd-t">0:20</div><div style="font-size:11px;color:var(--color-text-secondary)">time left</div></div>
+          <div style="flex:1;background:var(--tel);border-radius:13px;padding:12px 0;text-align:center"><div style="font-size:24px;font-weight:900;color:var(--te)" id="spd-sc">0/5</div><div style="font-size:11px;color:var(--color-text-secondary)">score</div></div>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:13px;padding:14px;margin-bottom:11px;font-size:13px;font-weight:700;color:var(--color-text-primary);text-align:center" id="spd-q"></div>
+        <div id="spd-opts"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bnav">
+    <button class="bni" onclick="go('home')"><div class="bnic"><i class="ti ti-home" aria-hidden="true"></i></div><span>Home</span></button>
+    <button class="bni" onclick="go('learn')"><div class="bnic"><i class="ti ti-book" aria-hidden="true"></i></div><span>Learn</span></button>
+    <button class="bni a"><div class="bnic"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i></div><span>Practice</span></button>
+    <button class="bni" onclick="go('profile')"><div class="bnic"><i class="ti ti-user" aria-hidden="true"></i></div><span>Profile</span></button>
+  </div>
+</div>
+
+<!-- ═══════ FEEDBACK ═══════ -->
+<div class="scr" id="s-feedback" style="position:relative">
+  <div class="conf-layer" id="conf-fb"></div>
+  <!-- Gradient hero -->
+  <div style="background:linear-gradient(135deg,#5B4FE9,#7C6CF0,#A89AF8);padding:36px 20px 28px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;align-items:center;gap:8px">
+    <div style="font-size:68px;animation:pop .5s ease">&#x1F389;</div>
+    <div style="font-size:26px;font-weight:900;color:#fff;letter-spacing:-.4px">Amazing work!</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.82);font-weight:600">You nailed this lesson</div>
+    <div id="stars-row" style="display:flex;gap:6px;margin-top:6px"></div>
+    <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 18px;font-size:13px;font-weight:800;color:#fff">4 / 5 stars</div>
+  </div>
+
+  <div class="scroll" style="padding-top:18px">
+    <!-- 3 colored metric cards -->
+    <div style="display:flex;gap:9px;margin-bottom:18px">
+      ${[['🎯','Accuracy','82%',82,'var(--te)','var(--tel)'],['🎵','Fluency','78%',78,'var(--am)','var(--aml)'],['💪','Confidence','85%',85,'var(--pu)','var(--pul)']].map(([ic,l,v,w,c,bg])=>`
+      <div style="flex:1;background:${bg};border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:3px">
+        <span style="font-size:20px">${ic}</span>
+        <span style="font-size:18px;font-weight:900;color:${c};letter-spacing:-.4px">${v}</span>
+        <span style="font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.2px">${l}</span>
+        <div style="width:100%;height:4px;background:rgba(0,0,0,.08);border-radius:2px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${w}%;background:${c};border-radius:2px;animation:bGrow .8s ease both;--bw:${w}%"></div></div>
+      </div>`).join('')}
+    </div>
+    <div style="font-size:14px;font-weight:800;color:var(--tx1);letter-spacing:-.2px;margin-bottom:11px">Word breakdown</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px">
+      <div style="background:var(--tel);border-radius:16px;padding:14px;border:1px solid rgba(16,185,129,.2)"><div style="font-size:11px;font-weight:800;color:var(--ted);margin-bottom:8px;display:flex;align-items:center;gap:5px">✅ Well done</div><div style="display:flex;flex-wrap:wrap;gap:4px">${['plants','photosynthesis','sunlight'].map(w=>`<span style="background:rgba(16,185,129,.18);color:var(--ted);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700">${w}</span>`).join('')}</div></div>
+      <div style="background:var(--col);border-radius:16px;padding:14px;border:1px solid rgba(244,63,94,.2)"><div style="font-size:11px;font-weight:800;color:var(--cod);margin-bottom:8px">📝 Practice</div><span style="background:rgba(244,63,94,.18);color:var(--cod);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700">chloroplasts</span></div>
+    </div>
+    <div style="display:flex;gap:9px;margin-bottom:9px">
+      <button class="btn btn-o" style="flex:1;font-size:13px" onclick="go('practice')"><i class="ti ti-repeat" aria-hidden="true"></i> Retry</button>
+      <button class="btn btn-p" style="flex:1;font-size:13px" onclick="go('quiz')"><i class="ti ti-help-circle" aria-hidden="true"></i> Take Quiz</button>
+    </div>
+    <button class="btn" style="background:var(--pul);color:var(--pud);border:none;font-size:13px" onclick="go('share')"><i class="ti ti-share" aria-hidden="true"></i> Share this moment ❤️</button>
+  </div>
+</div>
+
+<!-- ═══════ QUIZ — 5 QUESTIONS ═══════ -->
+<div class="scr" id="s-quiz">
+  <div class="sbar"><span>9:41</span><span>●●●●</span></div>
+  <div class="scroll">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <button onclick="go('learn')" style="background:none;border:none;cursor:pointer;color:var(--color-text-secondary)"><i class="ti ti-arrow-left" style="font-size:20px" aria-hidden="true"></i></button>
+      <span style="flex:1;font-weight:900;font-size:15px;color:var(--color-text-primary)">AI Quiz &#x1F9D1;&#x200D;&#x1F3EB;</span>
+      <span class="tag tag-p" id="qz-tag">Q 1 of 5</span>
+    </div>
+    <div style="display:flex;margin-bottom:10px" id="qz-dots"></div>
+    <div class="prog-track" style="margin-bottom:16px"><div class="prog-fill" id="qz-prog" style="width:20%"></div></div>
+    <!-- White card question bubble with shadow -->
+    <div style="background:#fff;border-radius:20px;border:1px solid var(--bd2);box-shadow:0 3px 14px rgba(30,27,75,.07);padding:18px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start">
+      <div style="width:44px;height:44px;background:var(--pul);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🧑‍🏫</div>
+      <div style="font-size:14px;font-weight:700;color:var(--tx1);line-height:1.65;padding-top:4px" id="qz-q">What do plants use to make food?</div>
+    </div>
+    <div id="qz-opts"></div>
+    <div id="qz-hint" style="display:none;background:var(--aml);border-radius:14px;padding:12px 14px;font-size:12px;font-weight:700;color:var(--amd);margin-top:10px"><i class="ti ti-bulb" style="font-size:14px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i><span id="qz-hint-txt"></span></div>
+    <div id="qz-next-btn" style="display:none;margin-top:12px"><button class="btn btn-p" onclick="nextQ()">Next question <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+  </div>
+</div>
+
+<!-- ═══════ PROFILE ═══════ -->
+<div class="scr" id="s-profile">
+  <!-- Gradient hero -->
+  <div style="background:linear-gradient(135deg,#5B4FE9,#7C6CF0,#A89AF8);padding:40px 20px 26px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+    <div style="width:80px;height:80px;background:rgba(255,255,255,.25);border-radius:40px;border:2.5px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:38px;animation:pop .5s ease">&#x1F466;</div>
+    <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-.3px">Arjun</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.78);font-weight:600">Age 9 · Science lover</div>
+    <button onclick="go('paywall')" style="background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:7px 18px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:4px"><i class="ti ti-star" style="font-size:13px" aria-hidden="true"></i> Upgrade to Premium ⭐</button>
+  </div>
+  <div class="scroll" style="padding-top:18px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+      <div class="metric-card"><i class="ti ti-book" style="font-size:18px;color:var(--pu)" aria-hidden="true"></i><div class="metric-n" style="color:var(--pu)">12</div><div class="metric-l">Lessons done</div></div>
+      <div class="metric-card"><i class="ti ti-flame" style="font-size:18px;color:var(--am)" aria-hidden="true"></i><div class="metric-n" style="color:var(--am)">7</div><div class="metric-l">Day streak</div></div>
+      <div class="metric-card"><i class="ti ti-target" style="font-size:18px;color:var(--te)" aria-hidden="true"></i><div class="metric-n" style="color:var(--te)">84%</div><div class="metric-l">Accuracy</div></div>
+      <div class="metric-card"><i class="ti ti-star" style="font-size:18px;color:var(--am)" aria-hidden="true"></i><div class="metric-n" style="color:var(--am)">48</div><div class="metric-l">Stars earned</div></div>
+    </div>
+    <div style="font-weight:900;font-size:14px;color:var(--color-text-primary);margin-bottom:10px">Voice selection &#x1F3A4;</div>
+    <div class="vrow sel" id="pv-ai" onclick="setPVoice('ai')"><span style="font-size:22px">&#x1F916;</span><div style="flex:1"><div style="font-weight:800;font-size:13px">AI Voice</div><div style="font-size:11px;color:var(--color-text-secondary)">Clear, friendly tutor</div></div><span class="tag tag-t"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Active</span></div>
+    <div class="vrow" id="pv-mom" onclick="setPVoice('mom')"><span style="font-size:22px">&#x1F469;</span><div style="flex:1"><div style="font-weight:800;font-size:13px">Mom's Voice</div><div style="font-size:11px;color:var(--color-text-secondary)">Warm, personal · ElevenLabs</div></div><span class="tag tag-a"><i class="ti ti-lock" style="font-size:11px" aria-hidden="true"></i> Premium</span></div>
+    <div class="vrow" id="pv-teacher" onclick="setPVoice('teacher')"><span style="font-size:22px">&#x1F9D1;&#x200D;&#x1F3EB;</span><div style="flex:1"><div style="font-weight:800;font-size:13px">Teacher Voice</div><div style="font-size:11px;color:var(--color-text-secondary)">Professional, calm</div></div><span class="tag tag-a"><i class="ti ti-lock" style="font-size:11px" aria-hidden="true"></i> Premium</span></div>
+    <div style="font-size:11px;color:var(--color-text-tertiary);text-align:center;margin:8px 0 16px">All voices created with permission ✓</div>
+    <button class="btn btn-t" style="margin-bottom:9px" onclick="go('parent')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Parent dashboard</button>
+    <button class="btn btn-o" style="margin-bottom:9px" onclick="go('voicerec')"><i class="ti ti-microphone" aria-hidden="true"></i> Record parent voice</button>
+    <button class="btn btn-o" style="margin-bottom:9px" onclick="go('referral')"><i class="ti ti-gift" aria-hidden="true"></i> Invite 2 friends — 1 week free</button>
+    <button class="btn btn-o" onclick="go('settings')"><i class="ti ti-settings" aria-hidden="true"></i> Settings</button>
+  </div><!-- end scroll -->
+  <div class="bnav">
+    <button class="bni" onclick="go('home')"><div class="bnic"><i class="ti ti-home" aria-hidden="true"></i></div><span>Home</span></button>
+    <button class="bni" onclick="go('learn')"><div class="bnic"><i class="ti ti-book" aria-hidden="true"></i></div><span>Learn</span></button>
+    <button class="bni" onclick="go('practice')"><div class="bnic"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i></div><span>Practice</span></button>
+    <button class="bni a"><div class="bnic"><i class="ti ti-user" aria-hidden="true"></i></div><span>Profile</span></button>
+  </div>
+</div>
+
+<!-- ═══════ PARENT DASHBOARD ═══════ -->
+<div class="scr" id="s-parent">
+  <!-- Gradient hero header -->
+  <div style="background:linear-gradient(135deg,#5B4FE9,#7C6CF0,#A89AF8);padding:36px 20px 20px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,.78);font-weight:600">Good morning, Priya! 👋</div>
+        <div style="font-size:24px;font-weight:900;color:#fff;letter-spacing:-.4px">Arjun's Progress</div>
+      </div>
+      <button onclick="go('home')" style="width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">
+        <i class="ti ti-bell" style="font-size:17px;color:#fff" aria-hidden="true"></i>
+        <div style="position:absolute;top:9px;right:9px;width:8px;height:8px;background:var(--co);border-radius:50%;border:1.5px solid rgba(91,79,233,.5)"></div>
+      </button>
+    </div>
+    <!-- Hero stats row -->
+    <div style="display:flex;gap:8px">
+      ${[['🔥','7','Streak'],['⭐','48','Stars'],['🎯','84%','Accuracy']].map(([e,v,l])=>`<div style="flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px;text-align:center"><div style="font-size:16px">${e}</div><div style="font-size:16px;font-weight:900;color:#fff;letter-spacing:-.3px">${v}</div><div style="font-size:9px;color:rgba(255,255,255,.78);font-weight:700;text-transform:uppercase;letter-spacing:.2px">${l}</div></div>`).join('')}
+    </div>
+    <!-- Period tabs inside hero -->
+    <div style="display:flex;gap:6px">
+      <button class="ptab-btn a" id="dt0" onclick="setDTab(0,'today')" style="background:#fff;color:var(--pu);border-color:#fff">Today</button>
+      <button class="ptab-btn" id="dt1" onclick="setDTab(1,'week')" style="background:rgba(255,255,255,.18);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.28)">This week</button>
+      <button class="ptab-btn" id="dt2" onclick="setDTab(2,'all')" style="background:rgba(255,255,255,.18);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.28)">All time</button>
+    </div>
+  </div>
+  <div class="scroll" style="padding-top:18px">
+    <!-- White metric cards with icon bg -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px">
+      <div class="metric-card"><div style="width:40px;height:40px;background:var(--pul);border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:4px"><i class="ti ti-book" style="font-size:18px;color:var(--pu)" aria-hidden="true"></i></div><div class="metric-n" id="pd-l" style="color:var(--pu)">3</div><div class="metric-l">Lessons</div></div>
+      <div class="metric-card"><div style="width:40px;height:40px;background:var(--tel);border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:4px"><i class="ti ti-target" style="font-size:18px;color:var(--te)" aria-hidden="true"></i></div><div class="metric-n" id="pd-a" style="color:var(--te)">84%</div><div class="metric-l">Accuracy</div></div>
+      <div class="metric-card"><div style="width:40px;height:40px;background:var(--aml);border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:4px"><i class="ti ti-clock" style="font-size:18px;color:var(--am)" aria-hidden="true"></i></div><div class="metric-n" id="pd-t" style="color:var(--am)">22m</div><div class="metric-l">Time spent</div></div>
+      <div class="metric-card"><div style="width:40px;height:40px;background:var(--aml);border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:4px"><i class="ti ti-star" style="font-size:18px;color:var(--am)" aria-hidden="true"></i></div><div class="metric-n" id="pd-s" style="color:var(--am)">16</div><div class="metric-l">Stars</div></div>
+    </div>
+    <!-- Bar chart — white card -->
+    <div class="sec-hdr">Weekly accuracy</div>
+    <div class="card" style="padding:16px;margin-bottom:20px">
+      <div style="display:flex;align-items:flex-end;gap:5px;height:80px;margin-bottom:8px">${[62,71,54,85,90,66,82].map((h,i)=>`<div style="flex:1;height:${h}%;background:${[3,4,6].includes(i)?'var(--pu)':'var(--pul)'};border-radius:5px 5px 0 0;min-height:6px;transition:height .7s ease"></div>`).join('')}</div>
+      <div style="display:flex">${['M','T','W','T','F','S','S'].map((d,i)=>`<div style="flex:1;text-align:center;font-size:10px;font-weight:${[3,4,6].includes(i)?'800':'700'};color:${[3,4,6].includes(i)?'var(--pu)':'var(--tx3)'}">${d}</div>`).join('')}</div>
+    </div>
+    <div class="sec-hdr">Subject accuracy</div>
+    <div class="card" style="padding:16px;margin-bottom:20px">${[['📚 Science','89%',89,'var(--pu)'],['🌊 Geography','84%',84,'var(--te)'],['🔢 Maths','77%',77,'var(--am)'],['📖 English','91%',91,'var(--pk)']].map(([s,p,w,c],i,a)=>`<div class="bar-row"${i<a.length-1?' style="margin-bottom:14px"':''}><span style="font-size:12px;font-weight:700;min-width:90px;color:var(--tx1)">${s}</span><div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${c};--bw:${w}%"></div></div><span style="font-size:12px;font-weight:900;color:${c};min-width:36px;text-align:right">${p}</span></div>`).join('')}</div>
+    <div class="sec-hdr">Words needing practice</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px">${['chloroplasts','evaporation','denominator'].map(w=>`<span style="display:flex;align-items:center;gap:5px;background:var(--col);color:var(--cod);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;border:1px solid rgba(244,63,94,.2)">⚠ ${w}</span>`).join('')}</div>
+    <div class="sec-hdr">Voice usage</div>
+    <div class="card" style="padding:16px;margin-bottom:20px">${[["Mom's voice",'68%',68,'var(--pk)'],['Teacher','22%',22,'var(--te)'],['AI voice','10%',10,'var(--tx3)']].map(([l,p,w,c],i,a)=>`<div${i<a.length-1?' style="margin-bottom:14px"':''}><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;font-weight:700;color:var(--tx1)">${l}</span><span style="font-size:12px;font-weight:900;color:${c}">${p}</span></div><div class="prog-track"><div class="prog-fill" style="width:${w}%;background:${c}"></div></div></div>`).join('')}</div>
+    <button class="btn btn-p" style="margin-bottom:9px"><i class="ti ti-share" aria-hidden="true"></i> Share progress report</button>
+    <button class="btn btn-o"><i class="ti ti-download" aria-hidden="true"></i> Export weekly PDF</button>
+  </div>
+</div>
+
+<!-- ═══════ VOICE RECORD ═══════ -->
+<div class="scr" id="s-voicerec">
+  <div class="sbar"><span>9:41</span><span>●●●●</span></div>
+  <div class="scroll">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px"><button onclick="go('profile')" style="background:none;border:none;cursor:pointer;color:var(--color-text-secondary)"><i class="ti ti-arrow-left" style="font-size:20px" aria-hidden="true"></i></button><span style="font-weight:900;font-size:15px;color:var(--color-text-primary)">Record your voice</span></div>
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:62px;animation:bounce 1.5s ease infinite">&#x1F469;</div>
+      <div style="font-size:19px;font-weight:900;color:var(--color-text-primary);margin-top:10px">Your voice, their lesson</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-height:1.7">Record 5 sentences. ElevenLabs learns your voice and narrates every lesson with your warmth.</div>
+    </div>
+    <div id="vr-intro">
+      ${[['ti-volume-off','Find a quiet room, no background noise'],['ti-device-mobile','Hold phone 15–20cm from mouth'],['ti-mood-smile','Speak naturally — talk to your child']].map(([ic,t])=>`<div class="card" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:8px"><div class="stic" style="background:var(--pul)"><i class="ti ${ic}" style="font-size:17px;color:var(--pu)" aria-hidden="true"></i></div><span style="font-size:12px;font-weight:700;color:var(--color-text-primary)">${t}</span></div>`).join('')}
+      <button class="btn btn-p" style="margin-top:12px" onclick="startVR()"><i class="ti ti-microphone" aria-hidden="true"></i> I'm ready — let's record!</button>
+    </div>
+    <div id="vr-rec" style="display:none">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><span style="font-size:12px;font-weight:700;color:var(--color-text-secondary)" id="vr-cnt">1 / 5</span><div class="prog-track" style="flex:1"><div class="prog-fill" id="vr-prog" style="width:20%"></div></div></div>
+      <div style="background:var(--pul);border-radius:20px;padding:24px;border:1.5px solid rgba(124,111,224,.25);margin-bottom:24px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--pud);line-height:1.65" id="vr-prompt">Hello my dear, let's learn something amazing today.</div></div>
+      <div id="vr-wave" style="display:none;justify-content:center;gap:3px;align-items:center;margin-bottom:16px;height:30px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <button class="rec-btn idle" id="vr-btn" style="width:78px;height:78px;font-size:30px" onclick="toggleVR()" aria-label="Record"><i class="ti ti-microphone" aria-hidden="true"></i></button>
+        <span style="font-size:12px;font-weight:700;color:var(--color-text-secondary)" id="vr-lbl">Tap to record</span>
+      </div>
+      <div style="text-align:center;margin-top:16px"><button onclick="skipVR()" style="background:none;border:none;color:var(--color-text-secondary);font-size:12px;font-weight:700;cursor:pointer">Skip this prompt</button></div>
+    </div>
+    <div id="vr-done" style="display:none;text-align:center;padding:24px 0">
+      <div style="font-size:76px;animation:pop .6s ease">&#x1F389;</div>
+      <div style="font-size:21px;font-weight:900;color:var(--color-text-primary);margin-top:14px">Your voice is ready! &#x2764;&#xFE0F;</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;line-height:1.75">Every lesson now sings in your voice. Your child will never forget.</div>
+      <button class="btn btn-p" style="margin-top:30px" onclick="go('home')"><i class="ti ti-music" aria-hidden="true"></i> Start learning now!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SHARE ═══════ -->
+<div class="scr" id="s-share">
+  <div class="sbar"><span>9:41</span><span>●●●●</span></div>
+  <div class="scroll">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <button onclick="go('feedback')" style="width:36px;height:36px;background:var(--bg2);border:none;border-radius:18px;cursor:pointer;color:var(--tx2);font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
+      <span style="font-weight:900;font-size:15px;color:var(--tx1)">Share this moment</span>
+      <div style="width:36px"></div>
+    </div>
+    <!-- Gradient share card -->
+    <div style="background:linear-gradient(135deg,#5B4FE9,#7C6CF0,#A89AF8);border-radius:24px;padding:22px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:5px 12px;font-size:12px;color:#fff;font-weight:700;display:flex;align-items:center;gap:5px"><i class="ti ti-music" style="font-size:12px" aria-hidden="true"></i> Melody Learn</div>
+        <div style="background:var(--am);border-radius:20px;padding:4px 12px;font-size:11px;color:#fff;font-weight:800">🔬 Science</div>
+      </div>
+      <div>
+        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-.4px">Arjun learned today! 🎉</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.78);margin-top:2px">Plants &amp; Photosynthesis · Mom's voice</div>
+      </div>
+      <!-- Frosted stat boxes -->
+      <div style="display:flex;gap:8px">
+        ${[['⭐','4/5','Stars'],['🎯','82%','Accuracy'],['🔥','7','Streak']].map(([e,v,l])=>`<div style="flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 0;text-align:center"><div style="font-size:17px">${e}</div><div style="font-size:16px;font-weight:900;color:#fff;letter-spacing:-.3px">${v}</div><div style="font-size:10px;color:rgba(255,255,255,.75);font-weight:700">${l}</div></div>`).join('')}
+      </div>
+      <div style="font-size:22px;letter-spacing:2px">⭐⭐⭐⭐☆</div>
+      <!-- Quote -->
+      <div style="display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:13px">
+        <span style="font-size:14px">❤️</span>
+        <div style="font-size:12px;color:#fff;font-weight:600;line-height:1.65;flex:1">Learning in mom's voice is 40% more effective — emotional voice connection boosts memory retention.</div>
+      </div>
+    </div>
+    <button class="btn btn-p" style="margin-bottom:9px" onclick="this.innerHTML='✓ Shared!'"><i class="ti ti-share" aria-hidden="true"></i> Share learning moment</button>
+    <div style="display:flex;gap:9px;margin-bottom:9px">
+      <button style="flex:1;background:#25D366;border:none;border-radius:16px;padding:13px;color:#fff;font-size:13px;font-weight:800;cursor:pointer">💬 WhatsApp</button>
+      <button style="flex:1;background:#E1306C;border:none;border-radius:16px;padding:13px;color:#fff;font-size:13px;font-weight:800;cursor:pointer">📸 Instagram</button>
+    </div>
+    <button class="btn" style="background:var(--pul);color:var(--pud);border:none;margin-bottom:9px" onclick="go('referral')"><i class="ti ti-gift" aria-hidden="true"></i> Invite 2 friends → get 1 week free</button>
+    <div style="text-align:center;margin-top:4px"><button onclick="go('home')" style="background:none;border:none;color:var(--tx3);font-size:13px;font-weight:700;cursor:pointer">Skip for now</button></div>
+  </div>
+</div>
+
+<!-- ═══════ PREMIUM PAYWALL ═══════ -->
+<div class="scr" id="s-paywall">
+  <!-- Close button -->
+  <div style="display:flex;justify-content:flex-end;padding:14px 18px 0;position:absolute;top:0;right:0;z-index:5">
+    <button onclick="go('profile')" style="width:32px;height:32px;background:rgba(255,255,255,.9);border:none;border-radius:16px;font-size:14px;cursor:pointer;color:var(--tx2);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12)">✕</button>
+  </div>
+  <!-- Amber→red gradient hero -->
+  <div style="background:linear-gradient(135deg,#F59E0B,#F97316,#EF4444);padding:44px 20px 28px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+    <div style="font-size:64px;animation:bounce 1.6s ease-in-out infinite">⭐</div>
+    <div style="font-size:26px;font-weight:900;color:#fff;letter-spacing:-.4px">Unlock Premium</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.85);font-weight:600;line-height:1.7">Your child learns in your voice ❤️<br>Track every lesson, every day.</div>
+    <div style="display:flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.22);border-radius:24px;padding:10px 24px;border:1px solid rgba(255,255,255,.35);margin-top:6px">
+      <span style="font-size:30px;font-weight:900;color:#fff">₹99</span>
+      <span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.85)">/month</span>
+    </div>
+    <div style="font-size:11px;color:rgba(255,255,255,.75);font-weight:700">7-day free trial · Cancel anytime</div>
+  </div>
+  <div class="scroll" style="padding-top:18px">
+    ${[['&#x1F469;','Mom &amp; Teacher voice','Record your voice in 5 minutes · ElevenLabs AI','var(--pkl)'],['&#x1F4F7;','Unlimited page scans','No limits on textbook pages','var(--pul)'],['&#x1F3B5;','All 3 learning modes','Melody, Reading word-by-word, Normal speech','var(--pul)'],['&#x1F9D1;&#x200D;&#x1F3EB;','5-question AI quiz','Full evaluation after every lesson','var(--tel)'],['&#x1F4CA;','Premium parent dashboard','Accuracy charts, voice usage, daily reports','var(--tel)'],['&#x1F514;','Smart notifications','Streak alerts, quiz results, daily reminders','var(--aml)'],['&#x1F3A4;','ElevenLabs voice cloning','Ultra-realistic, warm parent voice','var(--pul)'],['&#x1F381;','Invite 2 = 1 week free','Share with other parents, both benefit','var(--pkl)']].map(([e,t,s,bg],i)=>`
+    <div class="feature-row" style="animation-delay:${i*.06}s">
+      <div style="width:40px;height:40px;background:${bg};border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${e}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:13px;color:var(--color-text-primary)">${t}</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">${s}</div></div>
+      <i class="ti ti-check-circle" style="font-size:20px;color:var(--te);flex-shrink:0" aria-hidden="true"></i>
+    </div>`).join('')}
+    <div style="background:var(--pul);border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid rgba(91,79,233,.2)">
+      <div style="display:flex;gap:3px;margin-bottom:8px">⭐⭐⭐⭐⭐</div>
+      <div style="font-size:13px;font-weight:600;color:var(--pud);line-height:1.7;font-style:italic">"My son sings his science lessons on the way to school. Best ₹99 I've spent!"</div>
+      <div style="font-size:11px;color:var(--pud);margin-top:8px;font-weight:700;opacity:.7">— Priya M., parent of Class 4 student</div>
+    </div>
+    <button class="btn btn-am" style="font-size:15px;margin-bottom:10px" id="upgrade-btn" onclick="doUpgrade()"><i class="ti ti-star" aria-hidden="true"></i> Start free trial — ₹99/month</button>
+    <button class="btn btn-o" style="margin-bottom:10px" onclick="go('referral')"><i class="ti ti-gift" aria-hidden="true"></i> Invite 2 friends instead (free week)</button>
+    <button class="btn btn-o" style="margin-bottom:16px" onclick="this.innerHTML='&#x2713; Purchase restored'"><i class="ti ti-refresh" aria-hidden="true"></i> Restore purchase</button>
+    <div style="text-align:center;font-size:11px;color:var(--color-text-tertiary);font-weight:600;line-height:1.8">Secure payment via Google Play / App Store<br>Auto-renews at ₹99/month · Cancel in app anytime</div>
+    <div style="height:10px"></div>
+  </div>
+</div>
+
+<!-- ═══════ SETTINGS ═══════ -->
+<div class="scr" id="s-settings">
+  <div class="sbar"><span>9:41</span><span>●●●●</span></div>
+  <div style="padding:0 18px 6px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button onclick="go('profile')" style="background:none;border:none;cursor:pointer;color:var(--color-text-secondary)"><i class="ti ti-arrow-left" style="font-size:20px" aria-hidden="true"></i></button><span style="font-weight:900;font-size:17px;color:var(--color-text-primary)">Settings</span></div></div>
+  <div class="scroll">
+    <div class="sec-hdr"><i class="ti ti-microphone" style="font-size:13px" aria-hidden="true"></i> ElevenLabs Voice</div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:40px;height:40px;border-radius:12px;background:var(--pul);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-key" style="font-size:19px;color:var(--pu)" aria-hidden="true"></i></div>
+        <div><div style="font-weight:800;font-size:13px;color:var(--color-text-primary)">API Key</div><div style="font-size:11px;color:var(--color-text-secondary)">Unlocks Mom's &amp; Teacher voice</div></div>
+        <div id="key-dot" style="width:8px;height:8px;border-radius:50%;background:var(--color-background-secondary);margin-left:auto;transition:background .3s"></div>
+      </div>
+      <div style="position:relative">
+        <input class="key-input" type="password" id="el-key" placeholder="Paste your ElevenLabs API key here…" oninput="onKeyInput()">
+        <button onclick="toggleKeyVis()" style="position:absolute;right:12px;top:12px;background:none;border:none;cursor:pointer;color:var(--color-text-tertiary)" aria-label="Toggle visibility"><i class="ti ti-eye" id="key-eye" style="font-size:16px" aria-hidden="true"></i></button>
+      </div>
+      <div id="el-status" style="font-size:11px;font-weight:700;color:var(--color-text-tertiary);margin-bottom:10px;display:flex;align-items:center;gap:5px"><i class="ti ti-info-circle" style="font-size:13px" aria-hidden="true"></i> Get your free key at elevenlabs.io</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-p" style="flex:1;padding:11px 0;font-size:12px" onclick="saveKey()"><i class="ti ti-check" aria-hidden="true"></i> Save key</button>
+        <button class="btn btn-o" style="flex:1;padding:11px 0;font-size:12px" onclick="testKey()"><i class="ti ti-player-play" aria-hidden="true"></i> Test voice</button>
+      </div>
+    </div>
+    <div style="background:var(--aml);border-radius:11px;padding:11px 13px;font-size:12px;font-weight:600;color:var(--amd);margin-bottom:4px;display:flex;gap:8px;align-items:flex-start"><i class="ti ti-bulb" style="font-size:15px;flex-shrink:0" aria-hidden="true"></i> Free plan: 10,000 chars/month. Go to <strong>elevenlabs.io</strong> → Profile → API Keys → Copy.</div>
+    <div class="sec-hdr"><i class="ti ti-volume" style="font-size:13px" aria-hidden="true"></i> Audio</div>
+    ${[['ti-music','Sound effects','Button clicks & feedback',true,'var(--pul)','var(--pu)'],['ti-music-note','Melody mode','Musical rhythm for all lessons',true,'var(--pul)','var(--pu)'],['ti-player-play','Auto-advance sentences','Play next sentence automatically',true,'var(--pul)','var(--pu)']].map(([ic,t,s,on,bg,ic2])=>`<div class="strow"><div class="stic" style="background:${bg}"><i class="ti ${ic}" style="font-size:17px;color:${ic2}" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">${t}</div><div style="font-size:11px;color:var(--color-text-secondary)">${s}</div></div><div class="tog" style="background:${on?'var(--pu)':'var(--color-background-secondary)'}" onclick="togSet(this)"><div class="tog-t" style="left:${on?22:3}px"></div></div></div>`).join('')}
+    <div class="sec-hdr"><i class="ti ti-book-open" style="font-size:13px" aria-hidden="true"></i> Reading speed</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Word highlight speed</div><div style="font-size:11px;color:var(--color-text-secondary)">How fast each word highlights</div></div><span class="spd-badge" id="read-spd-lbl">Slightly slow</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="font-size:10px;color:var(--color-text-secondary)">Slow</span><input type="range" id="read-spd" min="1" max="5" value="2" step="1" style="flex:1;height:5px;accent-color:var(--pu)" oninput="updateRSpd(this.value)"><span style="font-size:10px;color:var(--color-text-secondary)">Fast</span></div>
+      <div style="display:flex;justify-content:space-between;padding:0 2px">${['Very slow','Slightly slow','Normal','Slightly fast','Fast'].map(l=>`<span style="font-size:9px;color:var(--color-text-tertiary);font-weight:700">${l}</span>`).join('')}</div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-tertiary);font-weight:600;padding-left:2px;margin-bottom:4px">"Slightly slow" default — kids follow each word clearly.</div>
+    <div class="sec-hdr"><i class="ti ti-volume" style="font-size:13px" aria-hidden="true"></i> Normal speech speed</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Natural speech speed</div><div style="font-size:11px;color:var(--color-text-secondary)">How quickly sentences are spoken</div></div><span class="spd-badge" id="norm-spd-lbl" style="background:var(--tel);color:var(--ted)">Slightly slow</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="font-size:10px;color:var(--color-text-secondary)">Slow</span><input type="range" id="norm-spd" min="1" max="5" value="2" step="1" style="flex:1;height:5px;accent-color:var(--te)" oninput="updateNSpd(this.value)"><span style="font-size:10px;color:var(--color-text-secondary)">Fast</span></div>
+      <div style="display:flex;justify-content:space-between;padding:0 2px">${['Very slow','Slightly slow','Normal','Slightly fast','Fast'].map(l=>`<span style="font-size:9px;color:var(--color-text-tertiary);font-weight:700">${l}</span>`).join('')}</div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-tertiary);font-weight:600;padding-left:2px;margin-bottom:4px">"Slightly slow" default — easier for children to absorb.</div>
+    <div class="sec-hdr"><i class="ti ti-bell" style="font-size:13px" aria-hidden="true"></i> Notifications</div>
+    ${[['ti-bell','Daily learning reminder','Keep the streak alive',true,'var(--tel)','var(--te)'],['ti-flame','Streak milestone alerts','7, 14, 30-day celebrations',true,'var(--tel)','var(--te)'],['ti-user-circle','Parent progress alerts','After each lesson',true,'var(--aml)','var(--am)'],['ti-star','Quiz score notifications','5-star results',false,'var(--col)','var(--co)']].map(([ic,t,s,on,bg,ic2])=>`<div class="strow"><div class="stic" style="background:${bg}"><i class="ti ${ic}" style="font-size:17px;color:${ic2}" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">${t}</div><div style="font-size:11px;color:var(--color-text-secondary)">${s}</div></div><div class="tog" style="background:${on?'var(--pu)':'var(--color-background-secondary)'}" onclick="togSet(this)"><div class="tog-t" style="left:${on?22:3}px"></div></div></div>`).join('')}
+    <div class="sec-hdr"><i class="ti ti-user" style="font-size:13px" aria-hidden="true"></i> Account</div>
+    <div class="strow"><div class="stic" style="background:var(--color-background-secondary)"><i class="ti ti-user" style="font-size:17px;color:var(--color-text-secondary)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Child's name</div><div style="font-size:11px;color:var(--color-text-secondary)">Arjun · Age 9</div></div><i class="ti ti-chevron-right" style="font-size:17px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div>
+    <div class="strow" onclick="go('paywall')"><div class="stic" style="background:var(--aml)"><i class="ti ti-crown" style="font-size:17px;color:var(--am)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Subscription</div><div style="font-size:11px;color:var(--color-text-secondary)">Free plan</div></div><span class="tag tag-a" style="font-size:10px">Upgrade</span></div>
+    <div class="strow" onclick="go('referral')"><div class="stic" style="background:var(--pkl)"><i class="ti ti-gift" style="font-size:17px;color:var(--pk)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Invite friends</div><div style="font-size:11px;color:var(--color-text-secondary)">Invite 2 → get 1 week free</div></div><i class="ti ti-chevron-right" style="font-size:17px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div>
+    <div class="sec-hdr"><i class="ti ti-info-circle" style="font-size:13px" aria-hidden="true"></i> About</div>
+    <div class="strow"><div class="stic" style="background:var(--color-background-secondary)"><i class="ti ti-info-circle" style="font-size:17px;color:var(--color-text-secondary)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Version</div><div style="font-size:11px;color:var(--color-text-secondary)">1.0.0 · build 1</div></div></div>
+    <div class="strow"><div class="stic" style="background:var(--aml)"><i class="ti ti-star" style="font-size:17px;color:var(--am)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Rate the app</div></div><i class="ti ti-chevron-right" style="font-size:17px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div>
+    <div class="strow"><div class="stic" style="background:var(--color-background-secondary)"><i class="ti ti-mail" style="font-size:17px;color:var(--color-text-secondary)" aria-hidden="true"></i></div><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--color-text-primary)">Contact support</div><div style="font-size:11px;color:var(--color-text-secondary)">support@melodylearn.app</div></div><i class="ti ti-chevron-right" style="font-size:17px;color:var(--color-text-tertiary)" aria-hidden="true"></i></div>
+    <div style="height:12px"></div>
+  </div>
+</div>
+
+<!-- ═══════ REFERRAL ═══════ -->
+<div class="scr" id="s-referral">
+  <div class="sbar"><span>9:41</span><span>●●●●</span></div>
+  <div class="scroll">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <button onclick="go('profile')" style="width:36px;height:36px;background:var(--bg2);border:none;border-radius:18px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center"><i class="ti ti-arrow-left" style="font-size:16px;color:var(--tx2)" aria-hidden="true"></i></button>
+      <span style="font-weight:900;font-size:16px;color:var(--tx1)">Invite friends</span>
+      <div style="width:36px"></div>
+    </div>
+    <!-- Gradient hero -->
+    <div style="background:linear-gradient(135deg,#5B4FE9,#7C6CF0,#A89AF8);border-radius:24px;padding:24px;margin-bottom:18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+      <div style="width:72px;height:72px;background:rgba(255,255,255,.2);border-radius:36px;border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center">
+        <i class="ti ti-gift" style="font-size:36px;color:#fff" aria-hidden="true"></i>
+      </div>
+      <div style="font-size:24px;font-weight:900;color:#fff;line-height:1.3;letter-spacing:-.4px">Invite 2 parents,<br>get 1 week FREE!</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.82);line-height:1.65">Friends also get 7 days premium when they join!</div>
+      <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px"><i class="ti ti-users" style="font-size:13px" aria-hidden="true"></i> 347 parents joined this week</div>
+    </div>
+    <!-- Invite code card -->
+    <div class="card" style="text-align:center;margin-bottom:14px">
+      <div style="font-size:11px;color:var(--tx3);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em">Your invite code</div>
+      <div style="font-size:36px;font-weight:900;letter-spacing:8px;color:var(--pu);margin-bottom:16px">ML7X4K</div>
+      <div style="display:flex;gap:9px">
+        <button id="copy-btn" onclick="copyCode(this)" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--pul);border:none;border-radius:14px;padding:11px;cursor:pointer;font-size:13px;font-weight:800;color:var(--pud)"><i class="ti ti-copy" style="font-size:14px" aria-hidden="true"></i> Copy code</button>
+        <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--bg2);border:1.5px solid var(--bd2);border-radius:14px;padding:11px;cursor:pointer;font-size:13px;font-weight:700;color:var(--tx2)"><i class="ti ti-qrcode" style="font-size:14px" aria-hidden="true"></i> QR code</button>
+      </div>
+    </div>
+    <!-- Progress card -->
+    <div class="card" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-weight:800;font-size:13px;color:var(--tx1)">Invites accepted</span><span style="font-weight:900;color:var(--pu);font-size:16px">1 / 2</span></div>
+      <div class="prog-track" style="margin-bottom:8px"><div class="prog-fill" style="width:50%"></div></div>
+      <div style="font-size:12px;font-weight:700;color:var(--pu);margin-bottom:14px">1 more invite = 1 free week unlocked!</div>
+      <div style="display:flex;gap:9px">
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;background:var(--tel);border:1px solid rgba(16,185,129,.2)"><i class="ti ti-check-circle" style="font-size:18px;color:var(--te)" aria-hidden="true"></i><div style="font-size:12px;font-weight:800;color:var(--ted)">Priya joined ✓</div></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;background:var(--bg2);border:1px solid var(--bd2)"><i class="ti ti-user-plus" style="font-size:18px;color:var(--tx3)" aria-hidden="true"></i><div style="font-size:12px;font-weight:700;color:var(--tx3)">Waiting…</div></div>
+      </div>
+    </div>
+    <!-- How it works -->
+    <div class="sec-hdr">How it works</div>
+    ${[['🔗','Share your code','Send to a parent friend via WhatsApp or Instagram'],['✅','Friend signs up','They get 7 days Premium free automatically'],['🎁','You both win','Invite 2 friends and you get 1 week free']].map(([e,t,s])=>`<div class="card" style="display:flex;align-items:center;gap:13px;padding:14px;margin-bottom:10px"><div style="width:48px;height:48px;background:var(--pul);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${e}</div><div><div style="font-size:13px;font-weight:800;color:var(--tx1)">${t}</div><div style="font-size:11px;color:var(--tx2);margin-top:2px;line-height:1.5">${s}</div></div></div>`).join('')}
+    <button class="btn btn-p" style="margin-bottom:9px" onclick="this.innerHTML='✓ Shared!'"><i class="ti ti-share" aria-hidden="true"></i> Share invite message</button>
+    <div style="display:flex;gap:9px">
+      <button style="flex:1;background:#25D366;border:none;border-radius:16px;padding:13px;color:#fff;font-size:13px;font-weight:800;cursor:pointer">💬 WhatsApp</button>
+      <button style="flex:1;background:#E1306C;border:none;border-radius:16px;padding:13px;color:#fff;font-size:13px;font-weight:800;cursor:pointer">📸 Instagram</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ STREAK ═══════ -->
+<div class="scr" id="s-streak" style="position:relative">
+  <div class="conf-layer" id="conf-streak"></div>
+  <div class="scroll" style="overflow-y:auto">
+    <!-- Close -->
+    <div style="display:flex;justify-content:flex-end;padding:14px 18px 0">
+      <button onclick="go('home')" style="width:32px;height:32px;border-radius:16px;border:none;background:rgba(30,27,75,.1);cursor:pointer;font-size:14px;color:var(--tx2);font-weight:800">✕</button>
+    </div>
+    <!-- Amber→red gradient hero -->
+    <div style="background:linear-gradient(135deg,#F59E0B,#F97316,#EF4444);border-radius:28px;margin:8px 18px 24px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+      <div style="font-size:68px;animation:bounceFL 1s ease-in-out infinite">🔥</div>
+      <div style="font-size:64px;font-weight:900;color:#fff;letter-spacing:-2px;line-height:1;animation:pop .5s ease">7</div>
+      <div style="font-size:22px;font-weight:900;color:rgba(255,255,255,.95);letter-spacing:-.3px">Day Streak!</div>
+      <div style="background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 18px;font-size:13px;font-weight:800;color:#fff;margin-top:6px">You're on fire 💪</div>
+    </div>
+    <div style="padding:0 18px">
+      <div class="sec-hdr">Milestone badges</div>
+      <div style="display:flex;gap:10px;justify-content:space-between;margin-bottom:22px">
+        ${[['🥇','3 days',true],['⭐','7 days',true],['🏆','14 days',false],['👑','30 days',false]].map(([ic,l,e])=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:58px;height:58px;border-radius:29px;border:2.5px solid ${e?'var(--am)':'var(--bd1)'};background:${e?'var(--aml)':'var(--bg2)'};display:flex;align-items:center;justify-content:center;font-size:24px;${e?'':'opacity:.3'}">${ic}</div><span style="font-size:10px;font-weight:800;color:${e?'var(--amd)':'var(--tx3)'}">${l}</span></div>`).join('')}
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:13px;padding:14px;margin-bottom:14px;background:var(--pul);border-color:rgba(91,79,233,.2)">
+        <div style="width:50px;height:50px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 2px 8px rgba(30,27,75,.08);flex-shrink:0">🎁</div>
+        <div style="flex:1"><div style="font-weight:800;font-size:13px;color:var(--tx1)">7-day badge unlocked!</div><div style="font-size:11px;color:var(--tx2);margin-top:3px">+2 bonus scans added to your account</div></div>
+        <i class="ti ti-circle-check" style="color:var(--te);font-size:20px" aria-hidden="true"></i>
+      </div>
+      <!-- Stats row -->
+      <div style="display:flex;gap:10px;margin-bottom:22px">
+        ${[['Best streak','12d','var(--am)'],['This month','18d','var(--pu)'],['Total days','31d','var(--te)']].map(([l,v,c])=>`<div class="metric-card" style="flex:1"><div class="metric-n" style="color:${c}">${v}</div><div class="metric-l">${l}</div></div>`).join('')}
+      </div>
+      <button class="btn btn-p" style="margin-bottom:9px" onclick="go('home')"><i class="ti ti-music" aria-hidden="true"></i> Keep learning today!</button>
+      <button class="btn" style="background:var(--pul);color:var(--pud);border:none" onclick="go('share')"><i class="ti ti-share" aria-hidden="true"></i> Share your streak</button>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const SENTS=['Plants are living organisms that make their own food using photosynthesis.','Photosynthesis happens in the leaves inside tiny structures called chloroplasts.','Plants take in sunlight, water and carbon dioxide to produce glucose and oxygen.','The oxygen released by plants is what we breathe every day to stay alive.','Without plants, most life on Earth would not be able to survive at all.'];
+const LYRICS=[['Plants are living, green and bright,','Making food with morning light,','Photosynthesis is the name,','Plants and sunlight play the game!'],['In the leaves so green and wide,','Chloroplasts are found inside,','That is where the magic grows,','That is where the food plant shows!'],['Sunlight, water, CO two,','Plants make glucose good and true,','Oxygen they send to air,','Oxygen for us to share!'],['Every breath that we take in,','Plants have made it, let\'s begin,','Oxygen from leaves so free,','Plants give life to you and me!'],['Without plants the world would end,','On the plants we all depend,','Life on Earth needs plants to grow,','That is all we need to know!']];
+const QUIZ=[{q:'What do plants use to make food?',opts:['Sunlight, water and CO2','Rain and wind only','Insects and minerals'],c:0,hint:'Think sunshine and water!'},{q:'Where does photosynthesis happen?',opts:['In the roots','In leaves — inside chloroplasts','Only in flowers'],c:1,hint:'The green parts hold the secret!'},{q:'What gas do plants release?',opts:['Carbon dioxide','Nitrogen gas','Oxygen'],c:2,hint:'It keeps all animals alive!'},{q:'What are chloroplasts?',opts:['Food particles','Structures in leaves for photosynthesis','Types of roots'],c:1,hint:'Where the magic happens inside the leaf!'},{q:'What would happen without plants?',opts:['Nothing would change','Most life could not survive','Animals would grow bigger'],c:1,hint:'Think about oxygen and food chains.'}];
+const PARENT_DATA={today:{l:'3',a:'84%',t:'22m',s:'16'},week:{l:'14',a:'82%',t:'2.1h',s:'62'},all:{l:'52',a:'83%',t:'8.4h',s:'214'}};
+const VR_PROMPTS=['Hello my dear, let\'s learn something amazing today.','You are doing so well, I am very proud of you.','Plants make food using sunlight and water every day.','Keep going, you are learning something new and wonderful.','Well done! You finished today\'s lesson beautifully.'];
+const SPD_LABELS=['Very slow','Slightly slow','Normal','Slightly fast','Fast'];
+const READ_RATES=[0.55,0.72,0.88,1.0,1.12];
+const NORM_RATES=[0.6,0.75,0.9,1.0,1.1];
+
+let synth=window.speechSynthesis;
+let curSent=0,isPlaying=false,lineTid=null;
+let readMode='melody',readSpdIdx=1,normSpdIdx=1;
+let qzIdx=0,qzAns=[],qzPicked=false;
+let recSt={},spdSecs=20,spdTid=null,spdQ=0,spdScore=0;
+let pmlPlaying=false,pmlSi=0,pmlLi=-1,pmlTid=null;
+let vrPi=0,vrRec=false;
+let keyVisible=false;
+
+function go(id){
+  stopAll();stopPML();
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById('s-'+id);if(el)el.classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick')?.includes(`go('${id}')`)));
+  const h=new Date().getHours();
+  if(id==='home'){const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';const eg=document.getElementById('greet');if(eg)eg.textContent=g+', Arjun!';}
+  if(id==='learn')initLearn();
+  if(id==='practice')initPML();
+  if(id==='feedback')initFeedback();
+  if(id==='quiz')initQuiz();
+  if(id==='streak')fireConf('conf-streak');
+  if(id==='process')runProcess();
+}
+
+function setScanMode(m){const s=document.getElementById('sm-single');const mu=document.getElementById('sm-multi');if(m==='single'){s.style.background='rgba(255,255,255,.15)';s.style.border='none';s.style.color='#fff';mu.style.background='transparent';mu.style.border='1px solid rgba(255,255,255,.25)';mu.style.color='rgba(255,255,255,.6)';}else{mu.style.background='rgba(255,255,255,.15)';mu.style.border='none';mu.style.color='#fff';s.style.background='transparent';s.style.border='1px solid rgba(255,255,255,.25)';s.style.color='rgba(255,255,255,.6)';}}
+
+function demoScan(){go('process');}
+
+function runProcess(){
+  const pw=document.getElementById('proc-wave');
+  if(pw){pw.innerHTML='';for(let i=0;i<9;i++){const b=document.createElement('div');b.className='wbar live';b.style.cssText=`--wh:${8+Math.random()*18}px;animation-delay:${i*.07}s`;pw.appendChild(b);}}
+  const steps=[['ps1',1800],['ps2',3000],['ps3',3900]];
+  steps.forEach(([id,delay])=>setTimeout(()=>{
+    const p=document.getElementById(id);if(!p)return;
+    p.style.background='var(--tel)';p.style.borderColor='rgba(29,158,117,.25)';
+    const ic=p.querySelector('i');if(ic){ic.className='ti ti-check';ic.style.color='var(--te)';}
+    const label=p.querySelector('div div');if(label)label.style.color='var(--te)';
+    const nextId=steps[steps.findIndex(s=>s[0]===id)+1]?.[0];
+    if(nextId){const np=document.getElementById(nextId);if(np){np.style.background='var(--pul)';np.style.borderColor='rgba(124,111,224,.3)';}}
+  },delay));
+  setTimeout(()=>{if(pw)pw.style.display='none';},4300);
+  setTimeout(()=>go('learn'),4700);
+}
+
+function initLearn(){curSent=0;isPlaying=false;renderSents();updateProg();updateMelCard();setPlayBtn(false);syncViews();}
+function updateMelCard(){const t=document.getElementById('mel-sent-text');if(t)t.textContent=SENTS[curSent];const b=document.getElementById('mel-num-badge');if(b)b.textContent=`${curSent+1} / ${SENTS.length}`;}
+function setMode(m){readMode=m;stopAll();syncViews();}
+function syncViews(){
+  ['melody','reading','normal'].forEach(m=>{const el=document.getElementById(m==='melody'?'mel-view':m+'-view');if(el)el.style.display=m===readMode?'':'none';document.getElementById('rm-'+m)?.classList.toggle('a',m===readMode);});
+  if(readMode==='reading')renderRW(curSent,-1);
+  if(readMode==='normal'){const nt=document.getElementById('norm-text');if(nt)nt.textContent=SENTS[curSent];renderNormSents();}
+}
+function renderSents(){const c=document.getElementById('sent-list');if(!c)return;c.innerHTML=SENTS.map((s,i)=>`<div class="sent-item${i===curSent?' active':' idle'}" onclick="clickSent(${i})">${i===curSent?'<div class="sent-acc"></div>':''}<span style="font-size:13px;line-height:1.65;color:${i===curSent?'var(--pud)':'var(--color-text-secondary)'};font-weight:${i===curSent?700:500}">${s}</span></div>`).join('');}
+function renderNormSents(){const c=document.getElementById('normal-sent-list');if(!c)return;c.innerHTML=SENTS.map((s,i)=>`<div class="sent-item${i===curSent?' active':' idle'}" onclick="clickNorm(${i})">${i===curSent?'<div class="sent-acc"></div>':''}<span style="font-size:13px;line-height:1.65;color:${i===curSent?'var(--pud)':'var(--color-text-secondary)'};font-weight:${i===curSent?700:500}">${s}</span></div>`).join('');}
+function renderReadSents(){const c=document.getElementById('reading-sent-list');if(!c)return;c.innerHTML=SENTS.map((s,i)=>`<div class="sent-item${i===curSent?' active':' idle'}" onclick="clickRead(${i})">${i===curSent?'<div class="sent-acc"></div>':''}<span style="font-size:13px;line-height:1.65;color:${i===curSent?'var(--pud)':'var(--color-text-secondary)'};font-weight:${i===curSent?700:500}">${s}</span></div>`).join('');}
+function renderRW(si,awi){const c=document.getElementById('read-words');if(!c)return;const words=SENTS[si].split(' ');c.innerHTML=words.map((w,i)=>`<span class="rword${i<awi?' spoken':i===awi?' current':''}" id="rw${i}" style="margin-right:4px">${w}</span>`).join('');renderReadSents();}
+function clickSent(i){stopAll();curSent=i;renderSents();updateProg();updateMelCard();}
+function clickNorm(i){stopAll();curSent=i;renderNormSents();const nt=document.getElementById('norm-text');if(nt)nt.textContent=SENTS[i];}
+function clickRead(i){stopAll();curSent=i;renderRW(i,-1);}
+function updateProg(){const p=document.getElementById('lrn-prog');if(p)p.style.width=((curSent+1)/SENTS.length*100)+'%';const c=document.getElementById('lrn-ctr');if(c)c.textContent=`Sentence ${curSent+1} of ${SENTS.length}`;}
+function setPlayBtn(p){
+  const btn=document.getElementById('play-btn');const ico=document.getElementById('play-ico');
+  if(btn){btn.style.background=p?'var(--co)':'var(--pu)';btn.style.boxShadow=p?'0 5px 20px rgba(216,90,48,.35)':'0 5px 20px rgba(124,111,224,.35)';}
+  if(ico)ico.className=p?'ti ti-player-pause':'ti ti-player-play';
+  const av=document.getElementById('lrn-av');if(av)av.style.animation=p?'pulse 1.2s ease-in-out infinite':'none';
+  const msg=document.getElementById('lrn-msg');if(msg){const m={melody:'Listen to the melody! &#x1F3B6;',reading:'Follow each word!',normal:'Listening...'};msg.innerHTML=p?(m[readMode]||m.melody):'Tap play to start learning! &#x1F3B5;';}
+  const wr=document.getElementById('lrn-wave');if(wr){wr.style.display=p?'flex':'none';if(p&&!wr.children.length)bwb2(wr,12,'var(--pu)',true);}
+}
+function togglePlay(){if(isPlaying)stopAll();else{isPlaying=true;setPlayBtn(true);if(readMode==='melody')startMelSent(curSent);else if(readMode==='reading')startReading();else startNormal();}}
+function prevSent(){stopAll();if(curSent>0){curSent--;renderSents();updateProg();updateMelCard();syncViews();}}
+function nextSent(){stopAll();if(curSent<SENTS.length-1){curSent++;renderSents();updateProg();updateMelCard();syncViews();}}
+function repeatSent(){stopAll();setTimeout(()=>{isPlaying=true;setPlayBtn(true);if(readMode==='melody')startMelSent(curSent);else if(readMode==='reading')startReading();else startNormal();},80);}
+function startMelSent(si){
+  if(!isPlaying)return;
+  updateMelCard();
+  const pr=document.getElementById('mel-playing-row');if(pr)pr.style.display='flex';
+  spk(SENTS[si],1.18,0.40,()=>{if(!isPlaying)return;lineTid=setTimeout(()=>{if(!isPlaying)return;if(si<SENTS.length-1){curSent=si+1;renderSents();updateProg();lineTid=setTimeout(()=>{if(isPlaying)startMelSent(curSent);},450);}else{isPlaying=false;setPlayBtn(false);const pr2=document.getElementById('mel-playing-row');if(pr2)pr2.style.display='none';const m=document.getElementById('lrn-msg');if(m)m.innerHTML='Lesson complete! &#x1F389;';}},320);});
+}
+function startReading(){const words=SENTS[curSent].split(' ');renderRW(curSent,-1);let wi=0;const rate=READ_RATES[readSpdIdx];const go2=()=>{if(!isPlaying||wi>=words.length){isPlaying=false;setPlayBtn(false);return;}document.querySelectorAll('.rword').forEach((el,i)=>{el.className='rword'+(i<wi?' spoken':i===wi?' current':'');});spk(words[wi],1.0,rate,()=>{wi++;lineTid=setTimeout(go2,60);});};go2();}
+function startNormal(){spk(SENTS[curSent],1.0,NORM_RATES[normSpdIdx],()=>{isPlaying=false;setPlayBtn(false);});}
+function stopAll(){isPlaying=false;clearTimeout(lineTid);if(synth)synth.cancel();setPlayBtn(false);const pr=document.getElementById('mel-playing-row');if(pr)pr.style.display='none';document.querySelectorAll('.rword').forEach(e=>e.className='rword');const wr=document.getElementById('lrn-wave');if(wr)wr.style.display='none';}
+function spk(text,pitch,rate,cb){if(!synth){setTimeout(cb,800);return;}synth.cancel();const u=new SpeechSynthesisUtterance(text);u.pitch=pitch;u.rate=rate;u.volume=0.95;const voices=synth.getVoices().filter(v=>v.lang.startsWith('en'));if(voices.length)u.voice=voices[0];u.onend=cb;u.onerror=cb;synth.speak(u);}
+function bwb(id,n,c,live){const el=document.getElementById(id);if(!el)return;el.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('div');b.className='wbar'+(live?' live':'');b.style.cssText=`background:${c};--wh:${6+Math.random()*20}px;animation-delay:${i*.07}s`;el.appendChild(b);}}
+function bwb2(el,n,c,live){el.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('div');b.className='wbar'+(live?' live':'');b.style.cssText=`background:${c};--wh:${5+Math.random()*22}px;animation-delay:${i*.07}s`;el.appendChild(b);}}
+
+function initPML(){
+  pmlPlaying=false;pmlSi=0;pmlLi=-1;
+  const list=document.getElementById('pml-list');if(!list)return;
+  list.innerHTML=SENTS.map((s,si)=>`<div class="pfc${si>0?' dim':''}" id="pfc${si}" style="${si>0?'opacity:.42;transform:scale(.97)':''}">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+      <div style="width:24px;height:24px;border-radius:7px;background:var(--pu);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;flex-shrink:0">${si+1}</div>
+      <div style="font-size:11px;font-weight:700;color:var(--pud);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s}</div>
+      <div id="pfc-st${si}"></div>
+    </div>
+    <div style="border-top:0.5px solid rgba(124,111,224,.18);padding-top:11px">
+      <div style="font-size:10px;font-weight:800;color:var(--pud);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px">Melody</div>
+      ${LYRICS[si].map((line,li)=>`<div class="pfc-line" id="pfc-l${si}-${li}"><div class="pfl"></div>${line}</div>`).join('')}
+    </div>
+  </div>`).join('');
+  const btn=document.getElementById('pml-btn');if(btn)btn.innerHTML='<i class="ti ti-music" aria-hidden="true"></i> Play full lesson melody';
+  const wav=document.getElementById('pml-wave');if(wav)wav.style.display='none';
+  const av=document.getElementById('pml-av');if(av){av.innerHTML='&#x1F9D1;&#x200D;&#x1F3EB;';av.style.animation='none';}
+  const msg=document.getElementById('pml-msg');if(msg)msg.textContent='Tap play — hear every sentence as a melody!';
+}
+function togglePML(){if(pmlPlaying)stopPML();else playFullMelody();}
+function resetPML(){stopPML();setTimeout(initPML,80);}
+function playFullMelody(){
+  pmlPlaying=true;pmlSi=0;pmlLi=-1;
+  const btn=document.getElementById('pml-btn');if(btn)btn.innerHTML='<i class="ti ti-player-pause" aria-hidden="true"></i> Pause';
+  const wav=document.getElementById('pml-wave');if(wav){wav.style.display='flex';bwb2(wav,10,'var(--pu)',true);}
+  const av=document.getElementById('pml-av');if(av)av.style.animation='pulse 1.2s ease-in-out infinite';
+  const msg=document.getElementById('pml-msg');if(msg)msg.textContent='Sentence 1 of 5...';
+  playPMLLine(0,0);
+}
+function playPMLLine(si,li){
+  if(!pmlPlaying)return;pmlSi=si;pmlLi=li;
+  SENTS.forEach((_,i)=>{const card=document.getElementById('pfc'+i);if(!card)return;card.style.opacity=i===si?'1':i<si?'0.65':'0.42';card.style.transform=i===si?'scale(1)':'scale(.97)';});
+  for(let j=0;j<4;j++){const ll=document.getElementById(`pfc-l${si}-${j}`);if(ll)ll.classList.toggle('hl',j===li);}
+  const pitches=[1.15,0.88,1.22,0.82],rates=[0.40,0.38,0.42,0.36],pauses=[350,380,340,420];
+  spk(LYRICS[si]?.[li]||'',pitches[li],rates[li],()=>{
+    if(!pmlPlaying)return;
+    pmlTid=setTimeout(()=>{
+      if(!pmlPlaying)return;
+      if(li<3)playPMLLine(si,li+1);
+      else{
+        for(let j=0;j<4;j++){const ll=document.getElementById(`pfc-l${si}-${j}`);if(ll)ll.classList.remove('hl');}
+        const st=document.getElementById('pfc-st'+si);if(st)st.innerHTML='<span style="background:var(--tel);color:var(--ted);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Done</span>';
+        if(si<SENTS.length-1){const msg=document.getElementById('pml-msg');if(msg)msg.textContent=`Sentence ${si+2} of ${SENTS.length}...`;pmlTid=setTimeout(()=>{if(pmlPlaying)playPMLLine(si+1,0);},480);}
+        else{pmlPlaying=false;const wav=document.getElementById('pml-wave');if(wav)wav.style.display='none';const av=document.getElementById('pml-av');if(av){av.style.animation='none';av.innerHTML='&#x1F389;';}const msg=document.getElementById('pml-msg');if(msg)msg.textContent='Full melody complete! Sing along next time!';const btn=document.getElementById('pml-btn');if(btn)btn.innerHTML='<i class="ti ti-repeat" aria-hidden="true"></i> Play again';}
+      }
+    },pauses[li]);
+  });
+}
+function stopPML(){pmlPlaying=false;clearTimeout(pmlTid);if(synth)synth.cancel();const btn=document.getElementById('pml-btn');if(btn)btn.innerHTML='<i class="ti ti-music" aria-hidden="true"></i> Play full lesson melody';const wav=document.getElementById('pml-wave');if(wav)wav.style.display='none';const av=document.getElementById('pml-av');if(av)av.style.animation='none';SENTS.forEach((_,si)=>{for(let j=0;j<4;j++){const ll=document.getElementById(`pfc-l${si}-${j}`);if(ll)ll.classList.remove('hl');}});}
+
+function setPTab(n){[0,1,2,3].forEach(i=>{const t=document.getElementById('ptab-'+i);const b=document.getElementById('pt'+i);if(t)t.style.display=i===n?'':'none';if(b)b.className='ptab-btn'+(i===n?' a':'');});}
+function playOnce(type){bwb('pac-wave',9,type==='melody'?'var(--pu)':'var(--te)',true);const w=document.getElementById('pac-wave');if(w)w.style.display='flex';if(type==='melody')spk(LYRICS[0][0],1.15,0.40,()=>{if(w)w.style.display='none';});else spk(SENTS[0],1.0,NORM_RATES[normSpdIdx],()=>{if(w)w.style.display='none';});}
+function toggleRec(tab){const btn=document.getElementById('rec'+tab);const lbl=document.getElementById('rec'+tab+'-lbl');const wave=document.getElementById('rec'+tab+'-wave');recSt[tab]=!recSt[tab];if(recSt[tab]){if(btn)btn.className='rec-btn on';if(lbl){lbl.textContent='Recording... tap to stop';lbl.style.color='var(--co)';}if(wave){wave.style.display='flex';bwb2(wave,9,'var(--co)',true);}const av=document.getElementById('pac-av');const msg=document.getElementById('pac-msg');if(av)av.style.animation='pulse 1s infinite';if(msg)msg.innerHTML="I'm listening! &#x1F442;";}else{if(btn)btn.className='rec-btn idle';if(lbl){lbl.textContent='Tap to record your voice';lbl.style.color='';}if(wave)wave.style.display='none';const av=document.getElementById('pac-av');if(av)av.style.animation='none';setTimeout(()=>go('feedback'),350);}}
+function checkFill(){const f1=(document.getElementById('f1')?.value||'').trim().toLowerCase();const f2=(document.getElementById('f2')?.value||'').trim().toLowerCase();const fa=document.getElementById('fill-area');const fh=document.getElementById('fill-hint');if(f1==='sunlight'&&f2==='chloroplasts'){if(fa){fa.style.background='var(--tel)';fa.style.borderColor='var(--te)';}setTimeout(()=>go('feedback'),700);}else{if(fa){fa.style.background='var(--col)';fa.style.borderColor='var(--co)';}if(fh)fh.style.display='block';}}
+function startSpeed(){spdSecs=20;spdQ=0;spdScore=0;document.getElementById('spd-start').style.display='none';document.getElementById('spd-game').style.display='';renderSpdQ();spdTid=setInterval(()=>{spdSecs--;const t=document.getElementById('spd-t');if(t)t.textContent='0:'+String(spdSecs).padStart(2,'0');const box=document.getElementById('spd-tb');if(box){box.style.background=spdSecs<=5?'var(--col)':'var(--pul)';if(t)t.style.color=spdSecs<=5?'var(--co)':'var(--pu)';}if(spdSecs<=0){clearInterval(spdTid);go('feedback');}},1000);}
+function renderSpdQ(){if(spdQ>=QUIZ.length){clearInterval(spdTid);go('feedback');return;}const q=QUIZ[spdQ];const qel=document.getElementById('spd-q');const oel=document.getElementById('spd-opts');if(qel)qel.textContent=q.q;if(!oel)return;oel.innerHTML=q.opts.map((o,i)=>`<div class="choice" id="sp${i}" onclick="pickSpd(${i})" style="animation-delay:${i*.07}s"><div class="ch-b">${String.fromCharCode(65+i)}</div>${o}</div>`).join('');}
+function pickSpd(i){const q=QUIZ[spdQ];const isC=i===q.c;if(isC)spdScore++;[0,1,2].forEach(idx=>{const el=document.getElementById('sp'+idx);if(!el)return;el.onclick=null;if(idx===q.c)el.className='choice correct';else if(idx===i&&!isC)el.className='choice wrong';});const sc=document.getElementById('spd-sc');if(sc)sc.textContent=spdScore+'/'+QUIZ.length;setTimeout(()=>{spdQ++;renderSpdQ();},900);}
+
+function initFeedback(){fireConf('conf-fb');const sr=document.getElementById('stars-row');if(sr)sr.innerHTML=[1,2,3,4,5].map((s,i)=>`<span style="font-size:26px;display:inline-block;animation:${s<=4?'pop .4s '+i*.09+'s ease both':'none'}">${s<=4?'⭐':'☆'}</span>`).join('');}
+
+function initQuiz(){qzIdx=0;qzAns=Array(5).fill(null);qzPicked=false;renderQDots();renderQ();}
+function renderQDots(){const d=document.getElementById('qz-dots');if(!d)return;d.innerHTML=QUIZ.map((q,i)=>`<div class="qdot ${i===qzIdx?'active':i<qzIdx?(qzAns[i]===QUIZ[i].c?'done':'wrong'):''}"></div>`).join('');}
+function renderQ(){if(qzIdx>=QUIZ.length){fireConf('conf-fb');go('feedback');return;}const q=QUIZ[qzIdx];qzPicked=false;const tag=document.getElementById('qz-tag');const prog=document.getElementById('qz-prog');const qtxt=document.getElementById('qz-q');const opts=document.getElementById('qz-opts');const hint=document.getElementById('qz-hint');const nb=document.getElementById('qz-next-btn');if(tag)tag.textContent=`Q ${qzIdx+1} of ${QUIZ.length}`;if(prog)prog.style.width=((qzIdx+1)/QUIZ.length*100)+'%';if(qtxt)qtxt.textContent=q.q;if(hint)hint.style.display='none';if(nb)nb.style.display='none';if(!opts)return;opts.innerHTML=q.opts.map((o,i)=>`<div class="choice" id="qo${i}" onclick="pickQ(${i})" style="animation-delay:${i*.08}s"><div class="ch-b">${String.fromCharCode(65+i)}</div>${o}</div>`).join('');renderQDots();}
+function pickQ(i){if(qzPicked)return;qzPicked=true;const q=QUIZ[qzIdx];const isC=i===q.c;qzAns[qzIdx]=i;[0,1,2].forEach(idx=>{const el=document.getElementById('qo'+idx);if(!el)return;el.onclick=null;if(idx===q.c)el.className='choice correct';else if(idx===i&&!isC)el.className='choice wrong';});if(!isC){const h=document.getElementById('qz-hint');const ht=document.getElementById('qz-hint-txt');if(h)h.style.display='block';if(ht)ht.textContent=q.hint;}renderQDots();const nb=document.getElementById('qz-next-btn');if(nb)nb.style.display='';}
+function nextQ(){qzIdx++;renderQ();}
+
+function setPVoice(v){['ai','mom','teacher'].forEach(id=>{const row=document.getElementById('pv-'+id);if(!row)return;row.classList.toggle('sel',id===v);const tag=row.querySelector('.tag');if(!tag)return;if(id===v){tag.innerHTML='<i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Active';tag.className='tag tag-t';}else if(id==='ai'){tag.textContent='Select';tag.className='tag tag-p';}else{tag.innerHTML='<i class="ti ti-lock" style="font-size:11px" aria-hidden="true"></i> Premium';tag.className='tag tag-a';}});}
+
+function setDTab(n,key){[0,1,2].forEach(i=>{const b=document.getElementById('dt'+i);if(b)b.className='ptab-btn'+(i===n?' a':'');});const d=PARENT_DATA[key];if(!d)return;[['pd-l',d.l],['pd-a',d.a],['pd-t',d.t],['pd-s',d.s]].forEach(([id,v])=>{const el=document.getElementById(id);if(el){el.style.animation='none';void el.offsetWidth;el.textContent=v;el.style.animation='cntUp .4s ease';}});}
+
+function startVR(){vrPi=0;vrRec=false;document.getElementById('vr-intro').style.display='none';document.getElementById('vr-rec').style.display='';document.getElementById('vr-done').style.display='none';updateVRP();}
+function updateVRP(){const c=document.getElementById('vr-cnt');const p=document.getElementById('vr-prog');const pr=document.getElementById('vr-prompt');if(c)c.textContent=`${vrPi+1} / ${VR_PROMPTS.length}`;if(p)p.style.width=((vrPi+1)/VR_PROMPTS.length*100)+'%';if(pr)pr.textContent=VR_PROMPTS[vrPi];}
+function toggleVR(){const btn=document.getElementById('vr-btn');const lbl=document.getElementById('vr-lbl');const wave=document.getElementById('vr-wave');vrRec=!vrRec;if(vrRec){if(btn)btn.className='rec-btn on';if(lbl)lbl.textContent='Recording... tap to stop';if(wave){wave.style.display='flex';bwb2(wave,9,'var(--co)',true);}}else{if(btn)btn.className='rec-btn idle';if(lbl)lbl.textContent='Tap to record';if(wave)wave.style.display='none';vrPi++;if(vrPi>=VR_PROMPTS.length){document.getElementById('vr-rec').style.display='none';document.getElementById('vr-done').style.display='';}else updateVRP();}}
+function skipVR(){vrPi++;if(vrPi>=VR_PROMPTS.length){document.getElementById('vr-rec').style.display='none';document.getElementById('vr-done').style.display='';}else updateVRP();}
+
+function doUpgrade(){const btn=document.getElementById('upgrade-btn');if(btn){btn.innerHTML='<i class="ti ti-loader" aria-hidden="true"></i> Processing…';setTimeout(()=>{btn.innerHTML='&#x2713; Premium activated! Welcome!';btn.style.background='var(--te)';},1800);}}
+
+function onKeyInput(){const ki=document.getElementById('el-key');if(ki)ki.className='key-input';const st=document.getElementById('el-status');if(st)st.innerHTML='<i class="ti ti-info-circle" style="font-size:13px" aria-hidden="true"></i> Enter your key and tap Save';const dot=document.getElementById('key-dot');if(dot)dot.style.background='var(--color-background-secondary)';}
+function saveKey(){const ki=document.getElementById('el-key');if(!ki)return;const v=ki.value.trim();const st=document.getElementById('el-status');const dot=document.getElementById('key-dot');if(!v||v.length<8){ki.className='key-input err';if(st)st.innerHTML='<i class="ti ti-alert-circle" style="font-size:13px;color:var(--co)" aria-hidden="true"></i> Key too short — check elevenlabs.io';if(dot)dot.style.background='var(--co)';return;}ki.className='key-input saved';ki.value='•'.repeat(16);if(st)st.innerHTML='<i class="ti ti-check" style="font-size:13px;color:var(--te)" aria-hidden="true"></i> Saved! Mom\'s &amp; Teacher voice unlocked.';if(dot)dot.style.background='var(--te)';}
+function testKey(){const ki=document.getElementById('el-key');const st=document.getElementById('el-status');if(!ki||!ki.value.trim()||ki.value.includes('•')){if(st)st.innerHTML='<i class="ti ti-alert-circle" style="font-size:13px;color:var(--co)" aria-hidden="true"></i> Paste your API key first!';return;}if(st)st.innerHTML='<i class="ti ti-volume" style="font-size:13px;color:var(--pu)" aria-hidden="true"></i> Playing test voice…';spk('Your ElevenLabs voice is connected and working perfectly!',1.05,0.88,()=>{setTimeout(()=>{if(st)st.innerHTML='<i class="ti ti-check" style="font-size:13px;color:var(--te)" aria-hidden="true"></i> Voice test complete!';},300);});}
+function toggleKeyVis(){keyVisible=!keyVisible;const ki=document.getElementById('el-key');const eye=document.getElementById('key-eye');if(ki)ki.type=keyVisible?'text':'password';if(eye)eye.className=keyVisible?'ti ti-eye-off':'ti ti-eye';}
+function togSet(track){const on=track.style.background==='var(--pu)';track.style.background=on?'var(--color-background-secondary)':'var(--pu)';const t=track.querySelector('.tog-t');if(t)t.style.left=on?'3px':'22px';}
+function updateRSpd(v){const lbl=document.getElementById('read-spd-lbl');if(lbl)lbl.textContent=SPD_LABELS[parseInt(v)-1];const b=document.getElementById('read-spd-badge');if(b)b.textContent=SPD_LABELS[parseInt(v)-1].toLowerCase();}
+function updateNSpd(v){const lbl=document.getElementById('norm-spd-lbl');if(lbl)lbl.textContent=SPD_LABELS[parseInt(v)-1];const b=document.getElementById('norm-spd-badge');if(b)b.textContent=SPD_LABELS[parseInt(v)-1].toLowerCase();}
+function copyCode(btn){btn.innerHTML='<i class="ti ti-check" style="font-size:14px" aria-hidden="true"></i> Copied!';btn.style.background='var(--tel)';btn.style.color='var(--ted)';setTimeout(()=>{btn.innerHTML='<i class="ti ti-copy" style="font-size:14px" aria-hidden="true"></i> Copy code';btn.style.background='var(--pul)';btn.style.color='var(--pud)';},2000);}
+
+function fireConf(id){const c=document.getElementById(id);if(!c)return;c.innerHTML='';const cols=['#7C6FE0','#1D9E75','#EF9F27','#D85A30','#D4537E'];for(let i=0;i<28;i++){const p=document.createElement('div');p.className='cp';p.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${cols[i%5]};animation-delay:${Math.random()*.7}s;animation-duration:${1.3+Math.random()*.5}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'}`;c.appendChild(p);}setTimeout(()=>{if(c)c.innerHTML='';},2700);}
+
+if(synth)setTimeout(()=>synth.getVoices(),250);
+</script>
